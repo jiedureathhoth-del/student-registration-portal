@@ -1,11 +1,11 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Student Registration Portal</title>
+
+<title>Pugnido 2 Secondary School | Student Registration</title>
 
 <style>
 * {
@@ -16,41 +16,68 @@
 
 body {
   font-family: Arial, sans-serif;
-  background: #f1f5f9;
+  background: #f0f4fa;
   color: #172554;
+  line-height: 1.5;
 }
 
+/* SCHOOL HEADER */
 header {
-  background: #12336b;
+  background: linear-gradient(135deg, #08285f, #1555a5);
   color: white;
-  padding: 25px 15px;
   text-align: center;
-<img src="pugnido-logo.png"
-     alt="Pugnido 2 Secondary School"
-     class="school-logo">
+  padding: 30px 15px;
+}
 
+.school-logo {
+  width: 145px;
+  height: 145px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  background: white;
+}
+
+header h1 {
+  font-size: 25px;
+  margin-bottom: 5px;
+}
+
+header p {
+  color: #e0ecff;
+  font-size: 14px;
+}
+
+.est {
+  color: #ffd76a;
+  font-weight: bold;
+  margin-top: 8px;
+}
 
 nav {
-  background: #0b2450;
+  background: #061d46;
   padding: 13px;
   text-align: center;
   color: white;
   font-weight: bold;
 }
 
+/* MAIN CONTENT */
 .container {
-  max-width: 650px;
+  width: 92%;
+  max-width: 700px;
   margin: 30px auto;
-  padding: 25px;
   background: white;
-  border-radius: 12px;
-  box-shadow: 0 4px 15px #00000012;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 5px 20px #00000012;
 }
 
 h2 {
   text-align: center;
-  margin-bottom: 10px;
   color: #12336b;
+  margin-bottom: 8px;
 }
 
 .intro {
@@ -60,11 +87,23 @@ h2 {
   margin-bottom: 25px;
 }
 
+.section-title {
+  color: #12336b;
+  font-size: 17px;
+  margin: 22px 0 12px;
+  padding-bottom: 7px;
+  border-bottom: 2px solid #dbeafe;
+}
+
 label {
   display: block;
-  margin: 15px 0 7px;
   font-weight: bold;
   font-size: 14px;
+  margin: 14px 0 6px;
+}
+
+.required {
+  color: #dc2626;
 }
 
 input, select {
@@ -78,18 +117,19 @@ input, select {
 
 input:focus, select:focus {
   outline: 2px solid #2563eb;
+  border-color: #2563eb;
 }
 
 button {
   width: 100%;
-  padding: 15px;
-  margin-top: 25px;
-  border: none;
-  border-radius: 7px;
   background: #12336b;
   color: white;
+  padding: 15px;
+  border: none;
+  border-radius: 8px;
   font-size: 16px;
   font-weight: bold;
+  margin-top: 25px;
   cursor: pointer;
 }
 
@@ -104,14 +144,30 @@ button:hover {
 }
 
 footer {
+  background: #061d46;
+  color: white;
   text-align: center;
-  padding: 25px;
-  color: #64748b;
+  padding: 25px 12px;
   font-size: 13px;
 }
 
-.required {
-  color: #dc2626;
+footer p {
+  margin: 5px;
+}
+
+@media (max-width: 480px) {
+  header h1 {
+    font-size: 21px;
+  }
+
+  .container {
+    padding: 18px;
+  }
+
+  .school-logo {
+    width: 115px;
+    height: 115px;
+  }
 }
 </style>
 </head>
@@ -119,101 +175,129 @@ footer {
 <body>
 
 <header>
-  .school-logo {
-  width: 130px;
-  height: 130px;
-  object-fit: contain;
-  display: block;
-  margin: 0 auto 15px;
-}
-  <h1>STUDENT REGISTRATION PORTAL</h1>
-  <p>Independent Student Registration Platform</p>
+
+  <img
+    src="pugnido-logo.png"
+    alt="Pugnido 2 Secondary School Logo"
+    class="school-logo"
+  >
+
+  <h1>PUGNIDO 2 SECONDARY SCHOOL</h1>
+
+  <p>Independent Student Registration Portal</p>
+
+  <p class="est">EST 2015 GC</p>
+
 </header>
 
 <nav>
-  NATURAL SCIENCE | SOCIAL SCIENCE
+  STUDENT REGISTRATION PORTAL
 </nav>
 
-<div class="container">
+<main class="container">
 
-  <h2>Student Registration</h2>
+  <h2>Student Registration Form</h2>
 
   <p class="intro">
-    Welcome! Please complete your registration information.
+    Welcome! Please provide your correct information.
   </p>
 
   <form id="studentForm">
 
-    <label>Choose Your Stream <span class="required">*</span></label>
+    <h3 class="section-title">Academic Information</h3>
+
+    <label for="stream">
+      Choose Your Stream <span class="required">*</span>
+    </label>
+
     <select id="stream" required>
       <option value="">Select your stream</option>
       <option value="Natural Science">Natural Science</option>
       <option value="Social Science">Social Science</option>
     </select>
 
-    <label>First Name <span class="required">*</span></label>
+    <h3 class="section-title">Personal Information</h3>
+
+    <label for="firstName">First Name *</label>
     <input type="text" id="firstName" required>
 
-    <label>Middle Name <span class="required">*</span></label>
+    <label for="middleName">Middle Name *</label>
     <input type="text" id="middleName" required>
 
-    <label>Last Name <span class="required">*</span></label>
+    <label for="lastName">Last Name *</label>
     <input type="text" id="lastName" required>
 
-    <label>Age <span class="required">*</span></label>
+    <label for="age">Age *</label>
     <input type="number" id="age" min="1" max="120" required>
 
-    <label>Sex <span class="required">*</span></label>
+    <label for="sex">Sex *</label>
     <select id="sex" required>
       <option value="">Select sex</option>
       <option value="Male">Male</option>
       <option value="Female">Female</option>
     </select>
 
-    <label>Fayda Number</label>
+    <h3 class="section-title">Family and Contact Information</h3>
+
+    <label for="faydaNumber">Fayda Number</label>
     <input type="text" id="faydaNumber"
            placeholder="Optional">
 
-    <label>Mother's Name <span class="required">*</span></label>
+    <label for="motherName">Mother's Name *</label>
     <input type="text" id="motherName" required>
 
-    <label>Phone Number <span class="required">*</span></label>
+    <label for="phoneNumber">Phone Number *</label>
     <input type="tel" id="phoneNumber"
-           placeholder="+251..." required>
+           placeholder="Enter phone number" required>
 
-    <button type="submit">Submit Registration</button>
+    <button type="submit">
+      Submit Registration
+    </button>
 
     <p id="message"></p>
 
   </form>
-</div>
+
+</main>
 
 <footer>
-  <p>Independent Student Registration Portal</p>
-  <p>© 2026 Student Registration Platform</p>
+  <p><strong>PUGNIDO 2 SECONDARY SCHOOL</strong></p>
+  <p>EST 2015 GC</p>
+  <p>Learn Today, Lead Tomorrow</p>
+  <p>© 2026 Student Registration Portal</p>
 </footer>
 
 <script>
+
 document.getElementById("studentForm")
 .addEventListener("submit", function(event) {
 
   event.preventDefault();
 
-  const age = Number(document.getElementById("age").value);
+  const age = Number(
+    document.getElementById("age").value
+  );
+
+  const message = document.getElementById("message");
 
   if (age < 1 || age > 120) {
-    document.getElementById("message").textContent =
-      "Please enter a valid age.";
+    message.style.color = "red";
+    message.textContent = "Please enter a valid age.";
     return;
   }
 
-  document.getElementById("message").style.color = "#15803d";
+  message.style.color = "#15803d";
 
-  document.getElementById("message").textContent =
-    "Form completed successfully! Database connection is the next step.";
+  message.textContent =
+    "Your form is complete. Database connection is required before your registration can be saved.";
 
 });
+
 </script>
 
 </body>
 </html>
+
+
+
+    
