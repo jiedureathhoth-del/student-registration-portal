@@ -4,294 +4,525 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Pugnido 2 Secondary School | Student Registration</title>
+<title>Pugnido 2 Secondary School</title>
 
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ font-family:Arial,sans-serif;
+ background:#f0f4fa;
+ color:#172554;
 }
 
-body {
-  font-family: Arial, sans-serif;
-  background: #f0f4fa;
-  color: #172554;
-  line-height: 1.5;
+header{
+ background:linear-gradient(135deg,#08285f,#1555a5);
+ color:white;
+ text-align:center;
+ padding:25px 12px;
 }
 
-/* SCHOOL HEADER */
-header {
-  background: linear-gradient(135deg, #08285f, #1555a5);
-  color: white;
-  text-align: center;
-  padding: 30px 15px;
+.logo{
+ width:120px;height:120px;
+ object-fit:contain;
+ border-radius:50%;
+ background:white;
+ margin-bottom:12px;
 }
 
-.school-logo {
-  width: 145px;
-  height: 145px;
-  object-fit: contain;
-  display: block;
-  margin: 0 auto 15px;
-  border-radius: 50%;
-  background: white;
+header h1{font-size:22px}
+header p{margin-top:7px;color:#fcd875}
+
+nav{
+ background:#061d46;
+ color:white;
+ text-align:center;
+ padding:13px;
+ font-weight:bold;
 }
 
-header h1 {
-  font-size: 25px;
-  margin-bottom: 5px;
+.container{
+ max-width:650px;
+ width:93%;
+ margin:25px auto;
+ background:white;
+ padding:23px;
+ border-radius:14px;
+ box-shadow:0 4px 18px #00000012;
 }
 
-header p {
-  color: #e0ecff;
-  font-size: 14px;
+.page{display:none}
+.page.active{display:block}
+
+h2{
+ text-align:center;
+ color:#12336b;
+ margin-bottom:12px;
 }
 
-.est {
-  color: #ffd76a;
-  font-weight: bold;
-  margin-top: 8px;
+.description{
+ text-align:center;
+ color:#64748b;
+ margin-bottom:22px;
+ font-size:14px;
 }
 
-nav {
-  background: #061d46;
-  padding: 13px;
-  text-align: center;
-  color: white;
-  font-weight: bold;
+label{
+ display:block;
+ font-weight:bold;
+ font-size:14px;
+ margin:15px 0 7px;
 }
 
-/* MAIN CONTENT */
-.container {
-  width: 92%;
-  max-width: 700px;
-  margin: 30px auto;
-  background: white;
-  padding: 25px;
-  border-radius: 14px;
-  box-shadow: 0 5px 20px #00000012;
+input,select{
+ width:100%;
+ padding:13px;
+ border:1px solid #cbd5e1;
+ border-radius:7px;
+ font-size:15px;
+ background:white;
 }
 
-h2 {
-  text-align: center;
-  color: #12336b;
-  margin-bottom: 8px;
+button{
+ padding:14px;
+ border:0;
+ border-radius:8px;
+ background:#12336b;
+ color:white;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
 }
 
-.intro {
-  text-align: center;
-  color: #64748b;
-  font-size: 14px;
-  margin-bottom: 25px;
+button:hover{background:#1d4ed8}
+
+.main-button{
+ width:100%;
+ margin-top:22px;
 }
 
-.section-title {
-  color: #12336b;
-  font-size: 17px;
-  margin: 22px 0 12px;
-  padding-bottom: 7px;
-  border-bottom: 2px solid #dbeafe;
+.secondary{
+ background:#64748b;
 }
 
-label {
-  display: block;
-  font-weight: bold;
-  font-size: 14px;
-  margin: 14px 0 6px;
+.stream-card{
+ border:2px solid #dbeafe;
+ border-radius:12px;
+ padding:20px;
+ margin:15px 0;
+ cursor:pointer;
+ text-align:center;
 }
 
-.required {
-  color: #dc2626;
+.stream-card.selected{
+ border-color:#2563eb;
+ background:#eff6ff;
 }
 
-input, select {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #cbd5e1;
-  border-radius: 7px;
-  font-size: 15px;
-  background: white;
+.stream-card h3{margin:8px 0}
+
+.stream-icon{font-size:35px}
+
+.progress{
+ text-align:center;
+ color:#2563eb;
+ font-size:13px;
+ margin-bottom:18px;
 }
 
-input:focus, select:focus {
-  outline: 2px solid #2563eb;
-  border-color: #2563eb;
+.average-box{
+ background:#eff6ff;
+ padding:17px;
+ margin-top:20px;
+ border-radius:10px;
+ text-align:center;
 }
 
-button {
-  width: 100%;
-  background: #12336b;
-  color: white;
-  padding: 15px;
-  border: none;
-  border-radius: 8px;
-  font-size: 16px;
-  font-weight: bold;
-  margin-top: 25px;
-  cursor: pointer;
+.average-box strong{
+ font-size:25px;
+ color:#12336b;
 }
 
-button:hover {
-  background: #1d4ed8;
+.buttons{
+ display:flex;
+ gap:10px;
 }
 
-#message {
-  margin-top: 18px;
-  text-align: center;
-  font-weight: bold;
+.buttons button{flex:1;margin-top:22px}
+
+#message{
+ text-align:center;
+ margin-top:15px;
+ color:#15803d;
+ font-weight:bold;
 }
 
-footer {
-  background: #061d46;
-  color: white;
-  text-align: center;
-  padding: 25px 12px;
-  font-size: 13px;
+footer{
+ background:#061d46;
+ color:white;
+ text-align:center;
+ padding:22px;
+ font-size:13px;
+ margin-top:30px;
 }
 
-footer p {
-  margin: 5px;
-}
-
-@media (max-width: 480px) {
-  header h1 {
-    font-size: 21px;
-  }
-
-  .container {
-    padding: 18px;
-  }
-
-  .school-logo {
-    width: 115px;
-    height: 115px;
-  }
-}
 </style>
 </head>
 
 <body>
 
 <header>
+<img src="pugnido-logo.png"
+     alt="School Logo" class="logo">
 
-  <img
-    src="pugnido-logo.png"
-    alt="Pugnido 2 Secondary School Logo"
-    class="school-logo"
-  >
-
-  <h1>PUGNIDO 2 SECONDARY SCHOOL</h1>
-
-  <p>Independent Student Registration Portal</p>
-
-  <p class="est">EST 2015 GC</p>
-
+<h1>PUGNIDO 2 SECONDARY SCHOOL</h1>
+<p>EST 2015 GC</p>
+<p>Learn Today, Lead Tomorrow</p>
 </header>
 
-<nav>
-  STUDENT REGISTRATION PORTAL
-</nav>
+<nav>STUDENT REGISTRATION PORTAL</nav>
 
-<main class="container">
+<div class="container">
 
-  <h2>Student Registration Form</h2>
+<!-- PAGE 1 -->
+<section class="page active" id="page1">
 
-  <p class="intro">
-    Welcome! Please provide your correct information.
-  </p>
+<h2>Welcome to Registration</h2>
 
-  <form id="studentForm">
+<p class="description">
+Welcome to Pugnido 2 Secondary School.
+Start your registration below.
+</p>
 
-    <h3 class="section-title">Academic Information</h3>
+<div style="text-align:center;font-size:55px">
+🎓
+</div>
 
-    <label for="stream">
-      Choose Your Stream <span class="required">*</span>
-    </label>
+<button class="main-button" onclick="goTo(2)">
+START REGISTRATION
+</button>
 
-    <select id="stream" required>
-      <option value="">Select your stream</option>
-      <option value="Natural Science">Natural Science</option>
-      <option value="Social Science">Social Science</option>
-    </select>
+</section>
 
-    <h3 class="section-title">Personal Information</h3>
+<!-- PAGE 2 -->
+<section class="page" id="page2">
 
-    <label for="firstName">First Name *</label>
-    <input type="text" id="firstName" required>
+<div class="progress">STEP 1 OF 3</div>
 
-    <label for="middleName">Middle Name *</label>
-    <input type="text" id="middleName" required>
+<h2>Choose Your Stream</h2>
 
-    <label for="lastName">Last Name *</label>
-    <input type="text" id="lastName" required>
+<p class="description">
+Select your academic stream to continue.
+</p>
 
-    <label for="age">Age *</label>
-    <input type="number" id="age" min="1" max="120" required>
+<div class="stream-card" id="natural"
+onclick="chooseStream('Natural Science')">
 
-    <label for="sex">Sex *</label>
-    <select id="sex" required>
-      <option value="">Select sex</option>
-      <option value="Male">Male</option>
-      <option value="Female">Female</option>
-    </select>
+<div class="stream-icon">🔬</div>
+<h3>Natural Science</h3>
+<p>Mathematics, Biology, Chemistry and Physics</p>
 
-    <h3 class="section-title">Family and Contact Information</h3>
+</div>
 
-    <label for="faydaNumber">Fayda Number</label>
-    <input type="text" id="faydaNumber"
-           placeholder="Optional">
+<div class="stream-card" id="social"
+onclick="chooseStream('Social Science')">
 
-    <label for="motherName">Mother's Name *</label>
-    <input type="text" id="motherName" required>
+<div class="stream-icon">📚</div>
+<h3>Social Science</h3>
+<p>History, Geography and Economics</p>
 
-    <label for="phoneNumber">Phone Number *</label>
-    <input type="tel" id="phoneNumber"
-           placeholder="Enter phone number" required>
+</div>
 
-    <button type="submit">
-      Submit Registration
-    </button>
+<p id="streamMessage"></p>
 
-    <p id="message"></p>
+<div class="buttons">
+<button class="secondary" onclick="goTo(1)">Back</button>
+<button onclick="nextToInformation()">Next</button>
+</div>
 
-  </form>
+</section>
 
-</main>
+<!-- PAGE 3 -->
+<section class="page" id="page3">
+
+<div class="progress">STEP 2 OF 3</div>
+
+<h2>Student Information</h2>
+
+<p class="description">
+Please complete your personal information.
+</p>
+
+<label>First Name *</label>
+<input id="firstName" required>
+
+<label>Middle Name *</label>
+<input id="middleName" required>
+
+<label>Last Name *</label>
+<input id="lastName" required>
+
+<label>Age *</label>
+<input id="age" type="number" min="1" max="120" required>
+
+<label>Sex *</label>
+<select id="sex" required>
+<option value="">Choose sex</option>
+<option>Male</option>
+<option>Female</option>
+</select>
+
+<label>Fayda Number</label>
+<input id="fayda" placeholder="Optional">
+
+<label>Mother's Name *</label>
+<input id="mother" required>
+
+<label>Phone Number *</label>
+<input id="phone" type="tel" required>
+
+<label>Current Class *</label>
+<select id="currentClass" required>
+<option value="">Select class</option>
+<option>Grade 8</option>
+<option>Grade 9</option>
+<option>Grade 10</option>
+<option>Grade 11</option>
+</select>
+
+<div class="buttons">
+<button class="secondary" onclick="goTo(2)">Back</button>
+<button onclick="nextToAverage()">Next</button>
+</div>
+
+</section>
+
+<!-- PAGE 4 -->
+<section class="page" id="page4">
+
+<div class="progress">STEP 3 OF 3</div>
+
+<h2>Academic Information</h2>
+
+<p class="description">
+Enter your average marks for each completed class.
+Leave a field blank if you have no result for that class.
+</p>
+
+<label>Grade 8 Average</label>
+<input type="number" id="avg8" min="0" max="100"
+placeholder="Enter average">
+
+<label>Grade 9 Average</label>
+<input type="number" id="avg9" min="0" max="100"
+placeholder="Enter average">
+
+<label>Grade 10 Average</label>
+<input type="number" id="avg10" min="0" max="100"
+placeholder="Enter average">
+
+<label>Grade 11 Average</label>
+<input type="number" id="avg11" min="0" max="100"
+placeholder="Enter average">
+
+<div class="average-box">
+<p>OVERALL AVERAGE</p>
+<strong id="overall">0.00%</strong>
+<p id="averageCount">No averages entered</p>
+</div>
+
+<div class="buttons">
+<button class="secondary" onclick="goTo(3)">Back</button>
+<button onclick="finishRegistration()">Finish</button>
+</div>
+
+<p id="message"></p>
+
+</section>
+
+<!-- PAGE 5 -->
+<section class="page" id="page5">
+
+<h2>Registration Completed</h2>
+
+<div style="text-align:center;font-size:60px">
+✅
+</div>
+
+<p class="description">
+Your information has been completed.
+</p>
+
+<p id="summary"></p>
+
+<p style="text-align:center;margin-top:20px;color:#b45309">
+Database connection is required to save your registration.
+</p>
+
+<button class="main-button" onclick="location.reload()">
+Return to Home
+</button>
+
+</section>
+
+</div>
 
 <footer>
-  <p><strong>PUGNIDO 2 SECONDARY SCHOOL</strong></p>
-  <p>EST 2015 GC</p>
-  <p>Learn Today, Lead Tomorrow</p>
-  <p>© 2026 Student Registration Portal</p>
+<p><strong>PUGNIDO 2 SECONDARY SCHOOL</strong></p>
+<p>EST 2015 GC</p>
+<p>Learn Today, Lead Tomorrow</p>
+<p>© 2026 Student Registration Portal</p>
 </footer>
 
 <script>
 
-document.getElementById("studentForm")
-.addEventListener("submit", function(event) {
+let selectedStream = "";
 
-  event.preventDefault();
+function goTo(number){
+ document.querySelectorAll(".page").forEach(page=>{
+   page.classList.remove("active");
+ });
 
-  const age = Number(
-    document.getElementById("age").value
-  );
+ document.getElementById("page"+number)
+ .classList.add("active");
 
-  const message = document.getElementById("message");
+ window.scrollTo(0,0);
+}
 
-  if (age < 1 || age > 120) {
-    message.style.color = "red";
-    message.textContent = "Please enter a valid age.";
-    return;
-  }
+function chooseStream(stream){
 
-  message.style.color = "#15803d";
+ selectedStream=stream;
 
-  message.textContent =
-    "Your form is complete. Database connection is required before your registration can be saved.";
+ document.getElementById("natural")
+ .classList.remove("selected");
 
+ document.getElementById("social")
+ .classList.remove("selected");
+
+ if(stream==="Natural Science"){
+   document.getElementById("natural")
+   .classList.add("selected");
+ }else{
+   document.getElementById("social")
+   .classList.add("selected");
+ }
+
+ document.getElementById("streamMessage").textContent =
+ "Selected: "+stream;
+}
+
+function nextToInformation(){
+
+ if(!selectedStream){
+   alert("Please select your stream first.");
+   return;
+ }
+
+ goTo(3);
+}
+
+function nextToAverage(){
+
+ const fields=[
+ "firstName","middleName","lastName",
+ "age","sex","mother","phone","currentClass"
+ ];
+
+ for(let id of fields){
+
+   let input=document.getElementById(id);
+
+   if(!input.value.trim()){
+     alert("Please complete all required information.");
+     input.focus();
+     return;
+   }
+ }
+
+ let age=Number(document.getElementById("age").value);
+
+ if(age<1 || age>120){
+   alert("Please enter a valid age.");
+   return;
+ }
+
+ goTo(4);
+}
+
+function calculateAverage(){
+
+ const ids=["avg8","avg9","avg10","avg11"];
+
+ let values=[];
+
+ for(let id of ids){
+
+   let value=document.getElementById(id).value;
+
+   if(value.trim()!==""){
+
+     let number=Number(value);
+
+     if(!Number.isFinite(number) ||
+        number<0 || number>100){
+       return null;
+     }
+
+     values.push(number);
+   }
+ }
+
+ if(values.length===0){
+   document.getElementById("overall").textContent="0.00%";
+   document.getElementById("averageCount").textContent=
+   "No averages entered";
+   return 0;
+ }
+
+ let total=values.reduce((a,b)=>a+b,0);
+ let average=total/values.length;
+
+ document.getElementById("overall").textContent=
+ average.toFixed(2)+"%";
+
+ document.getElementById("averageCount").textContent=
+ values.length+" class average(s) included";
+
+ return average;
+}
+
+["avg8","avg9","avg10","avg11"].forEach(id=>{
+ document.getElementById(id).addEventListener(
+ "input",calculateAverage
+ );
 });
+
+function finishRegistration(){
+
+ const average=calculateAverage();
+
+ if(average===null){
+   alert("Please enter valid averages between 0 and 100.");
+   return;
+ }
+
+ const studentName=
+ document.getElementById("firstName").value+" "+
+ document.getElementById("middleName").value+" "+
+ document.getElementById("lastName").value;
+
+ document.getElementById("summary").innerHTML=
+ "<strong>Student:</strong> "+
+ studentName+
+ "<br><strong>Stream:</strong> "+
+ selectedStream+
+ "<br><strong>Class:</strong> "+
+ document.getElementById("currentClass").value+
+ "<br><strong>Overall Average:</strong> "+
+ average.toFixed(2)+"%";
+
+ goTo(5);
+}
 
 </script>
 
@@ -300,4 +531,4 @@ document.getElementById("studentForm")
 
 
 
-    
+  
