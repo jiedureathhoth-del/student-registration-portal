@@ -382,7 +382,7 @@ document.getElementById("studentForm")
    phone:document.getElementById("phone").value.trim(),
    createdAt:new Date().toISOString()
   };
-
+await addDoc(collection(db,"students"),student);
   await addDoc(collection(db,"students"),student);
 
   msg.textContent="Registration successful! Your information has been received.";
