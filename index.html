@@ -413,23 +413,9 @@ window.adminLogin=async function(){
  }
 };
 
-// AUTHENTICATION STATE
-onAuthStateChanged(auth,async(user)=>{
- const isAdmin=user && user.email===ADMIN_EMAIL;
-
- if(isAdmin){
-  document.getElementById("loginBox").classList.add("hidden");
-  document.getElementById("dashboard").classList.remove("hidden");
-  await initializeSettings();
-  await loadStudents();
- }else{
-  document.getElementById("loginBox").classList.remove("hidden");
-  document.getElementById("dashboard").classList.add("hidden");
- }
-});
 
 // ADMIN EMAIL
-const ADMIN_EMAIL = "youractualemail@gmail.com";
+const ADMIN_EMAIL = "YOUR_REAL_FIREBASE_EMAIL@gmail.com";
 
 // CREATE INITIAL SETTINGS
 async function initializeSettings() {
@@ -448,7 +434,7 @@ async function initializeSettings() {
         console.error("Settings initialization failed:", error);
         alert("Unable to load registration settings. Please try again.");
     }
-                         }
+}
 
 // OPEN / CLOSE REGISTRATION
 window.changeStatus=async function(open){
