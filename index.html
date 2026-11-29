@@ -331,16 +331,19 @@ window.showPage = function(page){
 };
 
 // CHECK REGISTRATION STATUS
+
 async function getStatus(){
  try{
   const snap = await getDoc(settingsRef);
   registrationOpen = snap.exists() &&
     snap.data().registrationOpen === true;
  }catch(e){
+  console.error("Status error:", e);
   registrationOpen = false;
  }
  updateStatus();
 }
+
 
 function updateStatus(){
  document.getElementById("statusText").textContent =
