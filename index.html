@@ -424,6 +424,26 @@ window.adminLogin=async function(){
  }
 };
 
+window.forgotPassword = async function(){
+ const email = document.getElementById("adminEmail").value.trim();
+ const msg = document.getElementById("loginMessage");
+
+ if(!email){
+  msg.textContent = "Please enter your admin email first.";
+  msg.style.color = "red";
+  return;
+ }
+
+ try{
+  await sendPasswordResetEmail(auth,email);
+  msg.textContent = "Password reset email sent. Check your inbox.";
+  msg.style.color = "green";
+ }catch(error){
+  msg.textContent = "Error: " + error.message;
+  msg.style.color = "red";
+ }
+};
+
 const ADMIN_EMAIL = "jiedureathhoth@gmail.com";
 
 // CREATE INITIAL SETTINGS
