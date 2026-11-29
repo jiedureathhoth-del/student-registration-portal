@@ -559,8 +559,24 @@ window.logout=async function(){
  showPage("welcome");
 };
 
-// INITIAL STATUS
-getStatus();
+// ADMIN AUTHENTICATION STATE
+onAuthStateChanged(auth, async (user) => {
+ const loginBox = document.getElementById("loginBox");
+ const dashboard = document.getElementById("dashboard");
+
+ if (user && user.email === ADMIN_EMAIL) {
+  loginBox.classList.add("hidden");
+  dashboard.classList.remove("hidden");
+  await loadStudents();
+  await initializeSettings();
+ } else {
+  loginBox.classList.remove("hidden");
+  dashboard.classList.add("hidden");
+ }
+
+ await getStatus();
+});
+
 </script>
 </body>
 </html>
