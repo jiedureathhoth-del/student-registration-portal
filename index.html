@@ -202,9 +202,15 @@ SUBMIT REGISTRATION
 <input id="adminPassword" type="password"
  placeholder="Admin password">
 
+
 <button onclick="adminLogin()">LOGIN</button>
+
+<button type="button" onclick="forgotPassword()">
+FORGOT PASSWORD?
+</button>
+
 <p id="loginMessage"></p>
-</div>
+
 
 <!-- ADMIN DASHBOARD -->
 <div id="dashboard" class="hidden">
@@ -243,7 +249,7 @@ CLOSE REGISTRATION
 <select id="filterStream" onchange="renderStudents()">
 <option value="">All Streams</option>
 <option>Natural Science</option>
-<option>Social Science</option>
+<option>Social Science</button>
 </select>
 
 <label>Class</label>
