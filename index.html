@@ -397,7 +397,7 @@ document.getElementById("studentForm")
    createdAt:new Date().toISOString()
   };
 await addDoc(collection(db,"students"),student);
-  await addDoc(collection(db,"students"),student);
+  
 
   msg.textContent="Registration successful! Your information has been received.";
   msg.style.color="green";
