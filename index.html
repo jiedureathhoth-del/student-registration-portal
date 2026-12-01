@@ -365,7 +365,26 @@ function updateStatus(){
  registrationOpen ? "REGISTRATION IS OPEN" :
  "REGISTRATION IS CLOSED";
 }
+// SHOW STREAM ONLY FOR GRADES 11 AND 12
+const gradeSelect = document.getElementById("grade");
+const streamBox = document.getElementById("streamBox");
+const streamSelect = document.getElementById("stream");
 
+gradeSelect.addEventListener("change", function(){
+ const needsStream =
+  this.value === "Grade 11" ||
+  this.value === "Grade 12";
+
+ streamBox.classList.toggle("hidden", !needsStream);
+ streamSelect.required = needsStream;
+
+ if(!needsStream){
+  streamSelect.value = "";
+ }
+});
+
+// SAVE STUDENT
+document.getElementById("studentForm")
 // SAVE STUDENT
 document.getElementById("studentForm")
 .addEventListener("submit",async(e)=>{
