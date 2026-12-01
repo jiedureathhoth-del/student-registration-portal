@@ -527,63 +527,94 @@ async function loadStudents(){
  }
 }
 
-// FILTER STUDENTS
-window.renderStudents=function(){
- const grade=document.getElementById("filterGrade").value;
- const stream=document.getElementById("filterStream").value;
- const cls=document.getElementById("filterClass").value;
- const search=document.getElementById("searchStudent").value.toLowerCase();
 
- const filtered=students.filter(s=>
-  (!grade||s.grade===grade)&&
-  (!stream||s.stream===stream)&&
-  (!cls||s.className===cls)&&
+// SELECTED STUDENT LIST
+let activeListGrade = "";
+let activeListStream = "";
+
+// OPEN A SEPARATE STUDENT LIST
+window.showStudentList = function(grade, stream){
+ activeListGrade = grade;
+ activeListStream = stream;
+
+ document.getElementById("listTitle").textContent =
+  grade + (stream ? " - " + stream : "");
+
+ document.getElementById("studentRecords").classList.remove("hidden");
+ document.getElementById("searchStudent").value = "";
+
+ renderStudents();
+};
+
+// FILTER STUDENTS
+window.renderStudents = function(){
+ const search = document.getElementById("searchStudent")
+  .value.toLowerCase();
+
+ const filtered = students.filter(s =>
+  s.grade === activeListGrade &&
+  (activeListStream === "" || s.stream === activeListStream) &&
   (`${s.firstName} ${s.middleName} ${s.lastName} ${s.phone}`
    .toLowerCase().includes(search))
  );
 
- document.getElementById("studentList").innerHTML=
- filtered.map((s,i)=>`
- <tr>
- <td>${i+1}</td>
- <td>${escapeHTML(s.firstName)} ${escapeHTML(s.middleName)} ${escapeHTML(s.lastName)}</td>
- <td>${escapeHTML(s.grade)}</td>
- <td>${escapeHTML(s.stream)}</td>
- <td>${escapeHTML(s.className)}</td>
- <td>${escapeHTML(s.phone)}</td>
- </tr>
- `).join("")||"<tr><td colspan='6'>No students found.</td></tr>";
+ document.getElementById("studentList").innerHTML =
+  filtered.map((s,i)=>`
+   <tr>
+    <td>${i+1}</td>
+    <td>${escapeHTML(s.firstName)} ${escapeHTML(s.middleName)} ${escapeHTML(s.lastName)}</td>
+    <td>${escapeHTML(s.grade)}</td>
+    <td>${escapeHTML(s.stream)}</td>
+    <td>${escapeHTML(s.className)}</td>
+    <td>${escapeHTML(s.phone)}</td>
+   </tr>
+  `).join("") ||
+  "<tr><td colspan='6'>No students found.</td></tr>";
 };
 
 // SAFE TEXT DISPLAY
 function escapeHTML(value){
  return String(value??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",
-  '"':"&quot;","'":"&#39;"
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
  }[c]));
 }
 
-// EXPORT
-window.exportCSV=function(){
- if(!auth.currentUser || auth.currentUser.email!==ADMIN_EMAIL)return;
+// EXPORT SELECTED LIST
+window.exportCSV = function(){
+ if(!auth.currentUser || auth.currentUser.email !== ADMIN_EMAIL)return;
 
- const rows=[
+ const selected = students.filter(s =>
+  s.grade === activeListGrade &&
+  (activeListStream === "" || s.stream === activeListStream)
+ );
+
+ const rows = [
   ["First Name","Middle Name","Last Name","Grade","Stream","Class","Phone"],
-  ...students.map(s=>[
+  ...selected.map(s=>[
    s.firstName,s.middleName,s.lastName,
    s.grade,s.stream,s.className,s.phone
   ])
  ];
- const csv=rows.map(r=>r.map(v=>
+
+ const csv = rows.map(r=>r.map(v=>
   '"'+String(v??"").replace(/"/g,'""')+'"'
  ).join(",")).join("\n");
 
- const a=document.createElement("a");
- a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
- a.download="Pugnido2-Students.csv";
+ const a = document.createElement("a");
+ a.href = URL.createObjectURL(
+  new Blob([csv],{type:"text/csv"})
+ );
+ a.download = activeListGrade.replace(" ","") +
+  (activeListStream ? "-" + activeListStream.replace(" ","") : "") +
+  "-Students.csv";
  a.click();
  URL.revokeObjectURL(a.href);
 };
+
 
 // LOGOUT
 window.logout=async function(){
