@@ -575,7 +575,33 @@ window.renderStudents = function(){
   `).join("") ||
   "<tr><td colspan='7'>No students found.</td></tr>";
 };
+// DELETE STUDENT - ADMIN ONLY
+window.deleteStudent = async function(studentId){
+ if(!auth.currentUser || auth.currentUser.email !== ADMIN_EMAIL){
+  alert("Admin access required.");
+  return;
+ }
 
+ const confirmed = confirm(
+  "Are you sure you want to delete this student? This cannot be undone."
+ );
+
+ if(!confirmed) return;
+
+ try{
+  await deleteDoc(doc(db,"students",studentId));
+
+  students = students.filter(s => s.id !== studentId);
+
+  document.getElementById("totalStudents").textContent = students.length;
+
+  renderStudents();
+
+  alert("Student deleted successfully!");
+ }catch(error){
+  alert("Could not delete student: " + error.message);
+ }
+};
 // SAFE TEXT DISPLAY
 function escapeHTML(value){
  return String(value??"").replace(/[&<>"']/g,c=>({
