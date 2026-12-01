@@ -403,7 +403,11 @@ document.getElementById("studentForm")
   }
 
   const student={
-   stream:document.getElementById("stream").value,
+   stream:(
+ ["Grade 11","Grade 12"].includes(
+  document.getElementById("grade").value
+ )
+) ? document.getElementById("stream").value : "",
    grade:document.getElementById("grade").value,
    className:document.getElementById("className").value,
    firstName:document.getElementById("firstName").value.trim(),
