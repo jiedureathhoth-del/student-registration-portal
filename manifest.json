@@ -1,0 +1,11 @@
+{
+  "name": "Pugnido 2 Secondary School",
+  "short_name": "Pugnido 2",
+  "description": "Pugnido 2 Secondary School Student Portal",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#10264d"
+}
