@@ -7,5 +7,13 @@
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#ffffff",
-  "theme_color": "#10264d"
+  "theme_color": "#10264d",
+  "icons": [
+    {
+      "src": "./file_000000007e8c8211b024707525ae8d82.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
