@@ -668,8 +668,10 @@ onAuthStateChanged(auth, async (user) => {
   dashboard.classList.add("hidden");
  }
 
- await getStatus();
+   await getStatus();
 });
+</script>
+
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
@@ -678,6 +680,7 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
+
 </body>
 </html>
  
