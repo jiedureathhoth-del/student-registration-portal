@@ -718,7 +718,18 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
+</script>
 
+<script>
+window.addEventListener("load", function(){
+  setTimeout(function(){
+    document.getElementById("splashScreen").style.display = "none";
+  }, 3000);
+});
+</script>
+
+</body>
+</html>
 </body>
 </html>
  
