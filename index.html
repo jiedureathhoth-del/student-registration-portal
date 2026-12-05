@@ -148,7 +148,28 @@ footer{text-align:center;padding:25px;color:#718096}
       <label for="phone">Phone Number</label>
       <input id="phone" type="tel" required>
 
-      <button type="submit" class="gold" id="submitBtn">SUBMIT REGISTRATION</button>
+      <label for="studentDocument">Upload Your School Document</label>
+<input
+  type="file"
+  id="studentDocument"
+  accept=".pdf,.jpg,.jpeg,.png"
+>
+<p class="small">Choose a document from your phone. PDF, JPG or PNG.</p>
+
+<label>
+  <input
+    type="checkbox"
+    id="confirmInformation"
+    required
+    style="width:auto"
+  >
+  I confirm that the information I provided is correct.
+</label>
+
+<br><br>
+<button type="submit" class="gold" id="submitBtn">
+  SUBMIT REGISTRATION
+</button>
       <p id="message" role="status"></p>
     </form>
   </section>
