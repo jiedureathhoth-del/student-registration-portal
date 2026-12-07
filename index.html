@@ -1,543 +1,454 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#10264d">
-<title>Pugnido 2 | Student Portal</title>
+<meta name="theme-color" content="#080808">
+<title>NUER MUSIC | The Home of Nuer Music</title>
 
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f1f4f9;color:#17233c}
-header{background:linear-gradient(135deg,#071b43,#123c78);color:white;text-align:center;padding:25px 15px}
-.logo{width:115px;height:115px;border:3px solid #d9ad46;border-radius:50%;object-fit:contain;background:white;padding:4px}
-header h1{font-size:23px;margin:10px 0 5px}
-header p{color:#e9c66e;margin:5px}
-nav{display:flex;justify-content:center;gap:10px;padding:12px;background:#fff;flex-wrap:wrap}
-button{border:0;border-radius:8px;padding:12px 17px;background:#123c78;color:white;font-weight:bold;cursor:pointer}
-button.gold{background:#c99b36;color:#101d36}
-button.danger{background:#a52a35;color:white}
-button:disabled{opacity:.5;cursor:not-allowed}
-.container{max-width:850px;margin:22px auto;padding:20px}
-.card{background:white;padding:22px;border-radius:14px;box-shadow:0 5px 20px #15294c12;margin-bottom:18px}
-h2{color:#123c78}
-input,select{width:100%;padding:13px;margin:7px 0 15px;border:1px solid #cbd4e2;border-radius:8px;font-size:15px;background:white}
-label{font-weight:bold;font-size:14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.hidden{display:none!important}
-.center{text-align:center}
-.stat{background:#102c58;color:white;padding:18px;border-radius:10px;margin-bottom:15px}
-.stat strong{font-size:28px}
-.small{font-size:12px;color:#718096}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:650px}
-th,td{padding:11px;border-bottom:1px solid #ddd;text-align:left}
-th{background:#102c58;color:white}
-footer{text-align:center;padding:25px;color:#718096}
-#splashScreen{position:fixed;inset:0;background:#10264d;color:white;display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:9999;text-align:center}
-#splashScreen img{width:120px;height:120px;object-fit:contain}
-#splashScreen h2{color:#d4af37}
-#splashScreen p{color:white}
-.loader{width:30px;height:30px;border:4px solid white;border-top-color:#d4af37;border-radius:50%;animation:spin 1s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-@media(max-width:550px){.grid{grid-template-columns:1fr}.container{padding:12px}header h1{font-size:21px}}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding-bottom: 110px;
+}
+
+header {
+  background: #111;
+  padding: 20px;
+  border-bottom: 1px solid #c99b32;
+  text-align: center;
+}
+
+.logo {
+  color: #e8b94c;
+  font-size: 30px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.tagline {
+  color: #aaa;
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 15px 8px;
+  background: #151515;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #e8b94c;
+}
+
+.hero {
+  padding: 55px 20px;
+  text-align: center;
+  background: linear-gradient(140deg, #211900, #080808 65%);
+}
+
+.hero h1 {
+  color: #e8b94c;
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+
+.hero p {
+  color: #ccc;
+  line-height: 1.6;
+}
+
+.section {
+  padding: 25px 18px;
+}
+
+.section h2 {
+  color: #e8b94c;
+  margin-bottom: 18px;
+  font-size: 22px;
+}
+
+.search-box {
+  width: 100%;
+  padding: 14px;
+  background: #191919;
+  border: 1px solid #555;
+  border-radius: 8px;
+  color: white;
+  margin-bottom: 20px;
+  font-size: 15px;
+}
+
+.song {
+  background: #171717;
+  border: 1px solid #292929;
+  padding: 15px;
+  border-radius: 9px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.song h3 {
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+
+.song p {
+  color: #aaa;
+  font-size: 13px;
+}
+
+.play-button {
+  background: #d5a638;
+  color: black;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.empty {
+  color: #aaa;
+  text-align: center;
+  padding: 20px;
+  background: #151515;
+  border-radius: 8px;
+}
+
+.admin {
+  background: #141414;
+  border: 1px solid #b58b2d;
+  border-radius: 10px;
+  padding: 18px;
+  margin-top: 10px;
+}
+
+.admin input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid #555;
+  border-radius: 6px;
+  background: #080808;
+  color: white;
+}
+
+.gold-button {
+  background: #d5a638;
+  color: black;
+  border: none;
+  padding: 12px 17px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.note {
+  color: #aaa;
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 12px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #888;
+  border-top: 1px solid #333;
+  font-size: 13px;
+}
+
+.player {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #171717;
+  border-top: 2px solid #c99b32;
+  padding: 12px;
+  z-index: 10;
+}
+
+.player-title {
+  color: #e8b94c;
+  font-size: 14px;
+  margin-bottom: 7px;
+  text-align: center;
+}
+
+audio {
+  width: 100%;
+  height: 38px;
+}
+
+.hidden {
+  display: none;
+}
+
+@media (min-width: 700px) {
+  .section {
+    max-width: 850px;
+    margin: auto;
+  }
+}
 </style>
 </head>
 
 <body>
-<div id="splashScreen">
-  <img src="file_000000007e8c8211b024707525ae8d82.png" alt="Pugnido 2 Logo">
-  <h2>PUGNIDO 2</h2>
-  <h3>SECONDARY SCHOOL</h3>
-  <p>Learn Today, Lead Tomorrow</p>
-  <div class="loader"></div>
-</div>
 
 <header>
-  <img src="file_000000007e8c8211b024707525ae8d82.png" class="logo" alt="School logo">
-  <h1>PUGNIDO 2 SECONDARY SCHOOL</h1>
-  <p>OFFICIAL STUDENT REGISTRATION PORTAL</p>
-  <p>LEARN • EXCEL • ACHIEVE</p>
+  <div class="logo">NUER MUSIC</div>
+  <p class="tagline">THE HOME OF NUER MUSIC</p>
 </header>
 
 <nav>
-  <button type="button" onclick="showPage('welcome')">Home</button>
-  <button type="button" onclick="showPage('register')">Register</button>
-  <button type="button" onclick="showPage('admin')">Admin</button>
+  <a href="#home">Home</a>
+  <a href="#songs">Latest Songs</a>
+  <a href="#artists">Artists</a>
+  <a href="#admin">Admin</a>
 </nav>
 
-<main class="container">
-  <section id="welcome" class="card center">
-    <h2>Welcome to Pugnido 2 Secondary School</h2>
-    <p>Learn Today, Lead Tomorrow</p>
-    <p>Welcome to our official student registration portal. We are happy to have you here.</p>
-    <button type="button" class="gold" onclick="showPage('register')">REGISTER NOW</button>
-    <p class="small">Learn • Grow • Achieve</p>
-  </section>
+<section class="hero" id="home">
+  <h1>NUER MUSIC</h1>
+  <p>Discover and enjoy Nuer music.<br>
+  Celebrating Nuer artists, culture and talent.</p>
+</section>
 
-  <section id="register" class="card hidden">
-    <h2>Student Registration</h2>
-    <p class="small">Please enter your correct information.</p>
-    <form id="studentForm">
-      <label for="grade">Choose Grade</label>
-      <select id="grade" required>
-        <option value="">Select Grade</option>
-        <option>Grade 9</option>
-        <option>Grade 10</option>
-        <option>Grade 11</option>
-        <option>Grade 12</option>
-      </select>
+<section class="section" id="songs">
+  <h2>Latest Songs</h2>
 
-      <div id="streamBox" class="hidden">
-        <label for="stream">Choose Stream</label>
-        <select id="stream">
-          <option value="">Select Stream</option>
-          <option>Natural Science</option>
-          <option>Social Science</option>
-        </select>
-      </div>
-
-      <label for="className">Class / Section</label>
-      <select id="className" required>
-        <option value="">Select Class</option>
-        <option>Section A</option>
-        <option>Section B</option>
-        <option>Section C</option>
-        <option>Section D</option>
-        <option>Not assigned</option>
-      </select>
-
-      <div class="grid">
-        <div>
-          <label for="firstName">First Name</label>
-          <input id="firstName" autocomplete="given-name" required>
-        </div>
-        <div>
-          <label for="middleName">Middle Name</label>
-          <input id="middleName" required>
-        </div>
-      </div>
-
-      <label for="lastName">Last Name</label>
-      <input id="lastName" autocomplete="family-name" required>
-
-      <div class="grid">
-        <div>
-          <label for="age">Age</label>
-          <input id="age" type="number" min="10" max="100" required>
-        </div>
-        <div>
-          <label for="sex">Sex</label>
-          <select id="sex" required>
-            <option value="">Select</option>
-            <option>Male</option>
-            <option>Female</option>
-          </select>
-        </div>
-      </div>
-
-      <label for="mother">Mother's Name</label>
-      <input id="mother" required>
-
-      <label for="fayda">Fayda Number (Optional)</label>
-      <input id="fayda" inputmode="numeric" placeholder="Only enter if officially required">
-
-      <label for="phone">Phone Number</label>
-      <input id="phone" type="tel" required>
-
-      <label for="studentDocument">Upload Your School Document</label>
-<input
-  type="file"
-  id="studentDocument"
-  accept=".pdf,.jpg,.jpeg,.png"
->
-<p class="small">Choose a document from your phone. PDF, JPG or PNG.</p>
-
-<label>
   <input
-    type="checkbox"
-    id="confirmInformation"
-    required
-    style="width:auto"
+    type="search"
+    class="search-box"
+    id="searchInput"
+    placeholder="Search songs or artists..."
+    oninput="displaySongs()"
   >
-  I confirm that the information I provided is correct.
-</label>
 
-<br><br>
-<button type="submit" class="gold" id="submitBtn">
-  SUBMIT REGISTRATION
-</button>
-      <p id="message" role="status"></p>
-    </form>
-  </section>
-
-  <section id="admin" class="card hidden">
-    <h2>Administrator Login</h2>
-    <p class="small">Authorized school administration only.</p>
-
-    <div id="loginBox">
-      <label for="adminEmail">Admin Email</label>
-      <input id="adminEmail" type="email" placeholder="Admin email" autocomplete="username">
-
-      <label for="adminPassword">Password</label>
-      <input id="adminPassword" type="password" placeholder="Admin password" autocomplete="current-password">
-
-      <button type="button" onclick="adminLogin()">LOGIN</button>
-      <button type="button" onclick="forgotPassword()">FORGOT PASSWORD?</button>
-      <p id="loginMessage" role="status"></p>
+  <div id="songList">
+    <div class="empty">
+      No songs have been added yet.
     </div>
+  </div>
+</section>
 
-    <div id="dashboard" class="hidden">
-      <h2>School Administration Dashboard</h2>
-      <div class="stat">
-        TOTAL REGISTERED STUDENTS
-        <br><strong id="totalStudents">0</strong>
-      </div>
+<section class="section" id="artists">
+  <h2>Nuer Artists</h2>
+  <div class="empty">
+    Nuer artists will be featured here.
+  </div>
+</section>
 
-      <div class="card">
-        <h3>Registration Control</h3>
-        <p id="statusText">Checking status...</p>
-        <button type="button" class="gold" onclick="changeStatus(true)">OPEN REGISTRATION</button>
-        <button type="button" class="danger" onclick="changeStatus(false)">CLOSE REGISTRATION</button>
-      </div>
+<section class="section" id="admin">
+  <h2>Admin Dashboard</h2>
 
-      <h3>Student Records</h3>
-      <div class="grid">
-        <button type="button" onclick="showStudentList('Grade 9','')">GRADE 9</button>
-        <button type="button" onclick="showStudentList('Grade 10','')">GRADE 10</button>
-        <button type="button" onclick="showStudentList('Grade 11','Natural Science')">GRADE 11 NATURAL SCIENCE</button>
-        <button type="button" onclick="showStudentList('Grade 12','Natural Science')">GRADE 12 NATURAL SCIENCE</button>
-        <button type="button" onclick="showStudentList('Grade 11','Social Science')">GRADE 11 SOCIAL SCIENCE</button>
-        <button type="button" onclick="showStudentList('Grade 12','Social Science')">GRADE 12 SOCIAL SCIENCE</button>
-      </div>
+  <button class="gold-button" onclick="toggleAdmin()">
+    Open / Close Admin
+  </button>
 
-      <div id="studentRecords" class="hidden">
-        <h3 id="listTitle">Student List</h3>
-        <label for="searchStudent">Search Student</label>
-        <input id="searchStudent" placeholder="Search name or phone" oninput="renderStudents()">
+  <div class="admin hidden" id="adminPanel">
+    <h3 style="color:#e8b94c;margin-bottom:12px;">
+      Add a Song
+    </h3>
 
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>No.</th><th>Student Name</th><th>Grade</th><th>Stream</th><th>Class</th><th>Phone</th><th>Action</th>
-              </tr>
-            </thead>
-            <tbody id="studentList"></tbody>
-          </table>
-        </div>
-        <br>
-        <button type="button" onclick="exportCSV()">EXPORT CSV</button>
-        <button type="button" onclick="closeStudentList()">BACK TO LISTS</button>
-      </div>
+    <input
+      type="text"
+      id="songTitle"
+      placeholder="Song title"
+    >
 
-      <br>
-      <button type="button" class="danger" onclick="logout()">LOGOUT</button>
-    </div>
-  </section>
-</main>
+    <input
+      type="text"
+      id="artistName"
+      placeholder="Artist name"
+    >
+
+    <label style="color:#ccc;font-size:13px;">
+      Select an audio file from your phone:
+    </label>
+
+    <input
+      type="file"
+      id="audioFile"
+      accept="audio/*"
+    >
+
+    <p style="text-align:center;color:#aaa;margin:8px;">
+      OR
+    </p>
+
+    <input
+      type="url"
+      id="audioUrl"
+      placeholder="Paste an online audio link"
+    >
+
+    <button class="gold-button" onclick="addSong()">
+      Add Song
+    </button>
+
+    <p class="note">
+      This is an initial demonstration dashboard, not a
+      secure private admin account. Songs selected from
+      your phone are only playable in this browser session.
+      Online publishing and secure admin login will be
+      connected in the next stage.
+    </p>
+  </div>
+</section>
 
 <footer>
-  Pugnido 2 Secondary School<br>
-  Official Student Registration Portal<br>
-  © 2026
+  <p>NUER MUSIC</p>
+  <p style="margin-top:7px;">The Home of Nuer Music</p>
+  <p style="margin-top:7px;">© 2026 NUER MUSIC</p>
 </footer>
 
-<script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
-import {getFirestore,collection,addDoc,getDocs,doc,getDoc,setDoc,deleteDoc} from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
-import {getAuth,signInWithEmailAndPassword,sendPasswordResetEmail,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyA1-XCt_3wL7EIMlOa_Z0-wqLRs28WynNE",
-  authDomain: "student-registration-por-9ee57.firebaseapp.com",
-  databaseURL: "https://student-registration-por-9ee57-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId: "student-registration-por-9ee57",
-  storageBucket: "student-registration-por-9ee57.firebasestorage.app",
-  messagingSenderId: "747531760153",
-  appId: "1:747531760153:web:4cc86228554cff16e8b088",
-  measurementId: "G-28BT5FJFEL"
-};
-
-const ADMIN_EMAIL = "jiedureathhoth@gmail.com";
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-const auth = getAuth(app);
-const settingsRef = doc(db,"portal","settings");
-
-let students = [];
-let registrationOpen = false;
-let activeListGrade = "";
-let activeListStream = "";
-
-window.showPage = function(page){
-  ["welcome","register","admin"].forEach(id=>{
-    document.getElementById(id).classList.add("hidden");
-  });
-  document.getElementById(page).classList.remove("hidden");
-};
-
-async function getStatus(){
-  try{
-    const snap = await getDoc(settingsRef);
-    registrationOpen = snap.exists() && snap.data().registrationOpen === true;
-  }catch(error){
-    console.error("Status error:",error);
-    registrationOpen = false;
-  }
-  updateStatus();
-}
-
-function updateStatus(){
-  const status = document.getElementById("statusText");
-  if(status){
-    status.textContent = registrationOpen ? "REGISTRATION IS OPEN" : "REGISTRATION IS CLOSED";
-  }
-}
-
-document.getElementById("grade").addEventListener("change",function(){
-  const needsStream = this.value === "Grade 11" || this.value === "Grade 12";
-  const streamBox = document.getElementById("streamBox");
-  const streamSelect = document.getElementById("stream");
-  streamBox.classList.toggle("hidden",!needsStream);
-  streamSelect.required = needsStream;
-  if(!needsStream) streamSelect.value = "";
-});
-
-document.getElementById("studentForm").addEventListener("submit",async(event)=>{
-  event.preventDefault();
-  const button = document.getElementById("submitBtn");
-  const message = document.getElementById("message");
-  button.disabled = true;
-  message.textContent = "Submitting...";
-
-  try{
-    await getStatus();
-    if(!registrationOpen) throw new Error("Registration is currently closed.");
-
-    const grade = document.getElementById("grade").value;
-    const student = {
-      grade,
-      stream: (grade === "Grade 11" || grade === "Grade 12") ? document.getElementById("stream").value : "",
-      className: document.getElementById("className").value,
-      firstName: document.getElementById("firstName").value.trim(),
-      middleName: document.getElementById("middleName").value.trim(),
-      lastName: document.getElementById("lastName").value.trim(),
-      age: Number(document.getElementById("age").value),
-      sex: document.getElementById("sex").value,
-      mother: document.getElementById("mother").value.trim(),
-      fayda: document.getElementById("fayda").value.trim(),
-      phone: document.getElementById("phone").value.trim(),
-      createdAt: new Date().toISOString()
-    };
-
-    await addDoc(collection(db,"students"),student);
-    message.textContent = "Registration successful! Your information has been received.";
-    message.style.color = "green";
-    event.target.reset();
-    document.getElementById("streamBox").classList.add("hidden");
-    document.getElementById("stream").required = false;
-  }catch(error){
-    message.textContent = "Error: " + error.message;
-    message.style.color = "red";
-  }finally{
-    button.disabled = false;
-  }
-});
-
-window.adminLogin = async function(){
-  const email = document.getElementById("adminEmail").value.trim();
-  const password = document.getElementById("adminPassword").value;
-  const message = document.getElementById("loginMessage");
-  try{
-    await signInWithEmailAndPassword(auth,email,password);
-    message.textContent = "";
-  }catch(error){
-    message.textContent = "Login failed: " + error.message;
-    message.style.color = "red";
-  }
-};
-
-window.forgotPassword = async function(){
-  const email = document.getElementById("adminEmail").value.trim();
-  const message = document.getElementById("loginMessage");
-  if(!email){
-    message.textContent = "Please enter your admin email first.";
-    message.style.color = "red";
-    return;
-  }
-  try{
-    await sendPasswordResetEmail(auth,email);
-    message.textContent = "Password reset email sent. Check your inbox.";
-    message.style.color = "green";
-  }catch(error){
-    message.textContent = "Error: " + error.message;
-    message.style.color = "red";
-  }
-};
-
-async function initializeSettings(){
-  try{
-    const snap = await getDoc(settingsRef);
-    if(!snap.exists()){
-      await setDoc(settingsRef,{registrationOpen:false});
-    }
-    await getStatus();
-  }catch(error){
-    console.error("Settings initialization failed:",error);
-    document.getElementById("statusText").textContent = "Unable to load registration settings.";
-  }
-}
-
-window.changeStatus = async function(open){
-  if(!auth.currentUser || auth.currentUser.email !== ADMIN_EMAIL){
-    alert("Admin access required.");
-    return;
-  }
-  try{
-    await setDoc(settingsRef,{registrationOpen:open},{merge:true});
-    await getStatus();
-    alert(open ? "Registration opened!" : "Registration closed!");
-  }catch(error){
-    alert(error.message);
-  }
-};
-
-async function loadStudents(){
-  if(!auth.currentUser || auth.currentUser.email !== ADMIN_EMAIL) return;
-  try{
-    const snapshot = await getDocs(collection(db,"students"));
-    students = snapshot.docs.map(item=>({id:item.id,...item.data()}));
-    document.getElementById("totalStudents").textContent = students.length;
-    renderStudents();
-  }catch(error){
-    alert("Cannot load student records: " + error.message);
-  }
-}
-
-window.showStudentList = function(grade,stream){
-  activeListGrade = grade;
-  activeListStream = stream;
-  document.getElementById("listTitle").textContent = grade + (stream ? " - " + stream : "");
-  document.getElementById("studentRecords").classList.remove("hidden");
-  document.getElementById("searchStudent").value = "";
-  renderStudents();
-};
-
-window.closeStudentList = function(){
-  document.getElementById("studentRecords").classList.add("hidden");
-};
-
-window.renderStudents = function(){
-  const search = document.getElementById("searchStudent").value.toLowerCase();
-  const filtered = students.filter(student=>
-    student.grade === activeListGrade &&
-    (activeListStream === "" || student.stream === activeListStream) &&
-    (`${student.firstName} ${student.middleName} ${student.lastName} ${student.phone}`.toLowerCase().includes(search))
-  );
-
-  document.getElementById("studentList").innerHTML = filtered.map((student,index)=>`
-    <tr>
-      <td>${index+1}</td>
-      <td>${escapeHTML(student.firstName)} ${escapeHTML(student.middleName)} ${escapeHTML(student.lastName)}</td>
-      <td>${escapeHTML(student.grade)}</td>
-      <td>${escapeHTML(student.stream)}</td>
-      <td>${escapeHTML(student.className)}</td>
-      <td>${escapeHTML(student.phone)}</td>
-      <td><button type="button" class="danger" onclick="deleteStudent('${encodeURIComponent(student.id)}')">DELETE</button></td>
-    </tr>
-  `).join("") || "<tr><td colspan='7'>No students found.</td></tr>";
-};
-
-window.deleteStudent = async function(encodedId){
-  if(!auth.currentUser || auth.currentUser.email !== ADMIN_EMAIL){
-    alert("Admin access required.");
-    return;
-  }
-  const studentId = decodeURIComponent(encodedId);
-  if(!confirm("Are you sure you want to delete this student? This cannot be undone.")) return;
-  try{
-    await deleteDoc(doc(db,"students",studentId));
-    students = students.filter(student=>student.id !== studentId);
-    document.getElementById("totalStudents").textContent = students.length;
-    renderStudents();
-    alert("Student deleted successfully!");
-  }catch(error){
-    alert("Could not delete student: " + error.message);
-  }
-};
-
-function escapeHTML(value){
-  return String(value ?? "").replace(/[&<>"']/g,char=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[char]));
-}
-
-window.exportCSV = function(){
-  if(!auth.currentUser || auth.currentUser.email !== ADMIN_EMAIL) return;
-  const selected = students.filter(student=>
-    student.grade === activeListGrade &&
-    (activeListStream === "" || student.stream === activeListStream)
-  );
-  const rows = [
-    ["First Name","Middle Name","Last Name","Grade","Stream","Class","Phone"],
-    ...selected.map(student=>[
-      student.firstName,student.middleName,student.lastName,
-      student.grade,student.stream,student.className,student.phone
-    ])
-  ];
-  const csv = rows.map(row=>row.map(value=>
-    '"' + String(value ?? "").replace(/"/g,'""') + '"'
-  ).join(",")).join("\n");
-  const blob = new Blob([csv],{type:"text/csv;charset=utf-8;"});
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = activeListGrade.replace(" ","") +
-    (activeListStream ? "-" + activeListStream.replace(" ","") : "") + "-Students.csv";
-  link.click();
-  URL.revokeObjectURL(url);
-};
-
-window.logout = async function(){
-  await signOut(auth);
-  students = [];
-  showPage("welcome");
-};
-
-onAuthStateChanged(auth,async(user)=>{
-  const loginBox = document.getElementById("loginBox");
-  const dashboard = document.getElementById("dashboard");
-  if(user && user.email === ADMIN_EMAIL){
-    loginBox.classList.add("hidden");
-    dashboard.classList.remove("hidden");
-    await loadStudents();
-    await initializeSettings();
-  }else{
-    loginBox.classList.remove("hidden");
-    dashboard.classList.add("hidden");
-    if(user) await signOut(auth);
-  }
-  await getStatus();
-});
-</script>
+<div class="player">
+  <div class="player-title" id="nowPlaying">
+    NUER MUSIC PLAYER
+  </div>
+  <audio id="audioPlayer" controls>
+    Your browser does not support audio.
+  </audio>
+</div>
 
 <script>
-if("serviceWorker" in navigator){
-  window.addEventListener("load",()=>{
-    navigator.serviceWorker.register("./sw.js")
-      .catch(error=>console.log("Offline setup:",error));
+let songs = [];
+let currentAudioUrl = null;
+
+function toggleAdmin() {
+  document.getElementById("adminPanel")
+    .classList.toggle("hidden");
+}
+
+function addSong() {
+  const title = document.getElementById("songTitle")
+    .value.trim();
+
+  const artist = document.getElementById("artistName")
+    .value.trim();
+
+  const file = document.getElementById("audioFile")
+    .files[0];
+
+  const url = document.getElementById("audioUrl")
+    .value.trim();
+
+  if (!title || !artist) {
+    alert("Please enter the song title and artist name.");
+    return;
+  }
+
+  if (!file && !url) {
+    alert("Please select an audio file or enter an audio link.");
+    return;
+  }
+
+  let audioSource = url;
+
+  if (file) {
+    audioSource = URL.createObjectURL(file);
+  }
+
+  songs.unshift({
+    title: title,
+    artist: artist,
+    audio: audioSource
+  });
+
+  document.getElementById("songTitle").value = "";
+  document.getElementById("artistName").value = "";
+  document.getElementById("audioFile").value = "";
+  document.getElementById("audioUrl").value = "";
+
+  displaySongs();
+
+  alert("Song added to this browser session!");
+}
+
+function displaySongs() {
+  const list = document.getElementById("songList");
+  const search = document.getElementById("searchInput")
+    .value.toLowerCase();
+
+  const filtered = songs.filter(song =>
+    song.title.toLowerCase().includes(search) ||
+    song.artist.toLowerCase().includes(search)
+  );
+
+  if (filtered.length === 0) {
+    list.innerHTML =
+      '<div class="empty">No songs found.</div>';
+    return;
+  }
+
+  list.innerHTML = "";
+
+  filtered.forEach(song => {
+    const item = document.createElement("div");
+    item.className = "song";
+
+    const details = document.createElement("div");
+
+    const title = document.createElement("h3");
+    title.textContent = song.title;
+
+    const artist = document.createElement("p");
+    artist.textContent = song.artist;
+
+    details.appendChild(title);
+    details.appendChild(artist);
+
+    const button = document.createElement("button");
+    button.className = "play-button";
+    button.textContent = "PLAY";
+
+    button.onclick = function() {
+      playSong(song);
+    };
+
+    item.appendChild(details);
+    item.appendChild(button);
+    list.appendChild(item);
   });
 }
-window.addEventListener("load",()=>{
-  setTimeout(()=>{
-    const splash = document.getElementById("splashScreen");
-    if(splash) splash.style.display = "none";
-  },2000);
-});
+
+function playSong(song) {
+  const player = document.getElementById("audioPlayer");
+
+  player.src = song.audio;
+  document.getElementById("nowPlaying").textContent =
+    "Now Playing: " + song.title + " — " + song.artist;
+
+  player.play().catch(() => {
+    alert("This audio link could not be played. Check the link or file.");
+  });
+}
 </script>
+
 </body>
 </html>
