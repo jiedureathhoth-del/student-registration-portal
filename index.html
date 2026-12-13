@@ -1,454 +1,104 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
-<title>NUER MUSIC | The Home of Nuer Music</title>
-
-<style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  background: #080808;
-  color: white;
-  font-family: Arial, sans-serif;
-  padding-bottom: 110px;
-}
-
-header {
-  background: #111;
-  padding: 20px;
-  border-bottom: 1px solid #c99b32;
-  text-align: center;
-}
-
-.logo {
-  color: #e8b94c;
-  font-size: 30px;
-  font-weight: bold;
-  letter-spacing: 3px;
-}
-
-.tagline {
-  color: #aaa;
-  font-size: 12px;
-  margin-top: 7px;
-}
-
-nav {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 18px;
-  padding: 15px 8px;
-  background: #151515;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-  font-size: 14px;
-}
-
-nav a:hover {
-  color: #e8b94c;
-}
-
-.hero {
-  padding: 55px 20px;
-  text-align: center;
-  background: linear-gradient(140deg, #211900, #080808 65%);
-}
-
-.hero h1 {
-  color: #e8b94c;
-  font-size: 36px;
-  margin-bottom: 12px;
-}
-
-.hero p {
-  color: #ccc;
-  line-height: 1.6;
-}
-
-.section {
-  padding: 25px 18px;
-}
-
-.section h2 {
-  color: #e8b94c;
-  margin-bottom: 18px;
-  font-size: 22px;
-}
-
-.search-box {
-  width: 100%;
-  padding: 14px;
-  background: #191919;
-  border: 1px solid #555;
-  border-radius: 8px;
-  color: white;
-  margin-bottom: 20px;
-  font-size: 15px;
-}
-
-.song {
-  background: #171717;
-  border: 1px solid #292929;
-  padding: 15px;
-  border-radius: 9px;
-  margin-bottom: 12px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-}
-
-.song h3 {
-  font-size: 15px;
-  margin-bottom: 5px;
-}
-
-.song p {
-  color: #aaa;
-  font-size: 13px;
-}
-
-.play-button {
-  background: #d5a638;
-  color: black;
-  border: none;
-  border-radius: 6px;
-  padding: 10px 15px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.empty {
-  color: #aaa;
-  text-align: center;
-  padding: 20px;
-  background: #151515;
-  border-radius: 8px;
-}
-
-.admin {
-  background: #141414;
-  border: 1px solid #b58b2d;
-  border-radius: 10px;
-  padding: 18px;
-  margin-top: 10px;
-}
-
-.admin input {
-  width: 100%;
-  padding: 12px;
-  margin: 8px 0;
-  border: 1px solid #555;
-  border-radius: 6px;
-  background: #080808;
-  color: white;
-}
-
-.gold-button {
-  background: #d5a638;
-  color: black;
-  border: none;
-  padding: 12px 17px;
-  border-radius: 6px;
-  font-weight: bold;
-  cursor: pointer;
-  margin-top: 8px;
-}
-
-.note {
-  color: #aaa;
-  font-size: 12px;
-  line-height: 1.5;
-  margin-top: 12px;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #888;
-  border-top: 1px solid #333;
-  font-size: 13px;
-}
-
-.player {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  background: #171717;
-  border-top: 2px solid #c99b32;
-  padding: 12px;
-  z-index: 10;
-}
-
-.player-title {
-  color: #e8b94c;
-  font-size: 14px;
-  margin-bottom: 7px;
-  text-align: center;
-}
-
-audio {
-  width: 100%;
-  height: 38px;
-}
-
-.hidden {
-  display: none;
-}
-
-@media (min-width: 700px) {
-  .section {
-    max-width: 850px;
-    margin: auto;
-  }
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .form-container {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 350px;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: bold;
+        }
+        input[type="text"],
+        input[type="number"],
+        input[type="tel"],
+        select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
 </head>
-
 <body>
 
-<header>
-  <div class="logo">NUER MUSIC</div>
-  <p class="tagline">THE HOME OF NUER MUSIC</p>
-</header>
+    <div class="form-container">
+        <h2>Student Registration</h2>
+        <form action="/register" method="POST">
+            
+            <div class="form-group">
+                <label for="fullname">Full Name:</label>
+                <input type="text" id="fullname" name="fullname" required>
+            </div>
 
-<nav>
-  <a href="#home">Home</a>
-  <a href="#songs">Latest Songs</a>
-  <a href="#artists">Artists</a>
-  <a href="#admin">Admin</a>
-</nav>
+            <div class="form-group">
+                <label for="age">Age:</label>
+                <input type="number" id="age" name="age" min="1" max="120" required>
+            </div>
 
-<section class="hero" id="home">
-  <h1>NUER MUSIC</h1>
-  <p>Discover and enjoy Nuer music.<br>
-  Celebrating Nuer artists, culture and talent.</p>
-</section>
+            <div class="form-group">
+                <label for="sex">Sex:</label>
+                <select id="sex" name="sex" required>
+                    <option value="">Select Sex</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
 
-<section class="section" id="songs">
-  <h2>Latest Songs</h2>
+            <div class="form-group">
+                <label for="nationality">Nationality:</label>
+                <input type="text" id="nationality" name="nationality" required>
+            </div>
 
-  <input
-    type="search"
-    class="search-box"
-    id="searchInput"
-    placeholder="Search songs or artists..."
-    oninput="displaySongs()"
-  >
+            <div class="form-group">
+                <label for="phone">Phone Number:</label>
+                <input type="tel" id="phone" name="phone" required>
+            </div>
 
-  <div id="songList">
-    <div class="empty">
-      No songs have been added yet.
+            <button type="submit">Register</button>
+        </form>
     </div>
-  </div>
-</section>
-
-<section class="section" id="artists">
-  <h2>Nuer Artists</h2>
-  <div class="empty">
-    Nuer artists will be featured here.
-  </div>
-</section>
-
-<section class="section" id="admin">
-  <h2>Admin Dashboard</h2>
-
-  <button class="gold-button" onclick="toggleAdmin()">
-    Open / Close Admin
-  </button>
-
-  <div class="admin hidden" id="adminPanel">
-    <h3 style="color:#e8b94c;margin-bottom:12px;">
-      Add a Song
-    </h3>
-
-    <input
-      type="text"
-      id="songTitle"
-      placeholder="Song title"
-    >
-
-    <input
-      type="text"
-      id="artistName"
-      placeholder="Artist name"
-    >
-
-    <label style="color:#ccc;font-size:13px;">
-      Select an audio file from your phone:
-    </label>
-
-    <input
-      type="file"
-      id="audioFile"
-      accept="audio/*"
-    >
-
-    <p style="text-align:center;color:#aaa;margin:8px;">
-      OR
-    </p>
-
-    <input
-      type="url"
-      id="audioUrl"
-      placeholder="Paste an online audio link"
-    >
-
-    <button class="gold-button" onclick="addSong()">
-      Add Song
-    </button>
-
-    <p class="note">
-      This is an initial demonstration dashboard, not a
-      secure private admin account. Songs selected from
-      your phone are only playable in this browser session.
-      Online publishing and secure admin login will be
-      connected in the next stage.
-    </p>
-  </div>
-</section>
-
-<footer>
-  <p>NUER MUSIC</p>
-  <p style="margin-top:7px;">The Home of Nuer Music</p>
-  <p style="margin-top:7px;">© 2026 NUER MUSIC</p>
-</footer>
-
-<div class="player">
-  <div class="player-title" id="nowPlaying">
-    NUER MUSIC PLAYER
-  </div>
-  <audio id="audioPlayer" controls>
-    Your browser does not support audio.
-  </audio>
-</div>
-
-<script>
-let songs = [];
-let currentAudioUrl = null;
-
-function toggleAdmin() {
-  document.getElementById("adminPanel")
-    .classList.toggle("hidden");
-}
-
-function addSong() {
-  const title = document.getElementById("songTitle")
-    .value.trim();
-
-  const artist = document.getElementById("artistName")
-    .value.trim();
-
-  const file = document.getElementById("audioFile")
-    .files[0];
-
-  const url = document.getElementById("audioUrl")
-    .value.trim();
-
-  if (!title || !artist) {
-    alert("Please enter the song title and artist name.");
-    return;
-  }
-
-  if (!file && !url) {
-    alert("Please select an audio file or enter an audio link.");
-    return;
-  }
-
-  let audioSource = url;
-
-  if (file) {
-    audioSource = URL.createObjectURL(file);
-  }
-
-  songs.unshift({
-    title: title,
-    artist: artist,
-    audio: audioSource
-  });
-
-  document.getElementById("songTitle").value = "";
-  document.getElementById("artistName").value = "";
-  document.getElementById("audioFile").value = "";
-  document.getElementById("audioUrl").value = "";
-
-  displaySongs();
-
-  alert("Song added to this browser session!");
-}
-
-function displaySongs() {
-  const list = document.getElementById("songList");
-  const search = document.getElementById("searchInput")
-    .value.toLowerCase();
-
-  const filtered = songs.filter(song =>
-    song.title.toLowerCase().includes(search) ||
-    song.artist.toLowerCase().includes(search)
-  );
-
-  if (filtered.length === 0) {
-    list.innerHTML =
-      '<div class="empty">No songs found.</div>';
-    return;
-  }
-
-  list.innerHTML = "";
-
-  filtered.forEach(song => {
-    const item = document.createElement("div");
-    item.className = "song";
-
-    const details = document.createElement("div");
-
-    const title = document.createElement("h3");
-    title.textContent = song.title;
-
-    const artist = document.createElement("p");
-    artist.textContent = song.artist;
-
-    details.appendChild(title);
-    details.appendChild(artist);
-
-    const button = document.createElement("button");
-    button.className = "play-button";
-    button.textContent = "PLAY";
-
-    button.onclick = function() {
-      playSong(song);
-    };
-
-    item.appendChild(details);
-    item.appendChild(button);
-    list.appendChild(item);
-  });
-}
-
-function playSong(song) {
-  const player = document.getElementById("audioPlayer");
-
-  player.src = song.audio;
-  document.getElementById("nowPlaying").textContent =
-    "Now Playing: " + song.title + " — " + song.artist;
-
-  player.play().catch(() => {
-    alert("This audio link could not be played. Check the link or file.");
-  });
-}
-</script>
 
 </body>
 </html>
+
