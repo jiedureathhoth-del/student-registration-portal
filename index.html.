@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Official Administration Dashboard</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f1f5f9; margin: 0; padding: 0; }
+        header { background-color: #1e293b; color: white; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #3b82f6; }
+        header h1 { margin: 0; font-size: 20px; }
+        .logout-btn { background-color: #ef4444; color: white; padding: 8px 16px; border-radius: 4px; text-decoration: none; font-size: 14px; font-weight: bold; }
+        .logout-btn:hover { background-color: #dc2626; }
+        
+        .main-container { padding: 40px; max-width: 1200px; margin: 0 auto; }
+        
+        .stats-card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center; }
+        .stats-card h3 { margin: 0; color: #64748b; font-size: 14px; text-transform: uppercase; }
+        .stats-card .number { font-size: 28px; font-weight: bold; color: #1e293b; margin-top: 5px; }
+        .actions { display: flex; gap: 10px; }
+        .action-btn { background-color: #3b82f6; color: white; padding: 10px 16px; border-radius: 4px; text-decoration: none; font-size: 14px; font-weight: 600; }
+        .action-btn:hover { background-color: #2563eb; }
+
+        .table-container { background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); overflow: hidden; }
+        .table-header { padding: 20px; font-size: 18px; font-weight: bold; color: #1e293b; border-bottom: 1px solid #e2e8f0; }
+        
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+        th { background-color: #f8fafc; color: #475569; padding: 14px 20px; border-bottom: 2px solid #e2e8f0; font-weight: 600; }
+        td { padding: 14px 20px; border-bottom: 1px solid #f1f5f9; color: #334155; }
+        tr:hover { background-color: #f8fafc; }
+        .empty-row { text-align: center; color: #94a3b8; padding: 30px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Official Institutional Dashboard</h1>
+        <a href="/logout" class="logout-btn">Sign Out</a>
+    </header>
+
+    <div class="main-container">
+        <div class="stats-card">
+            <div>
+                <h3>Total Enrolled Students</h3>
+                <div class="number">{{ total_students }}</div>
+            </div>
+            <div class="actions">
+                <a href="/register" target="_blank" class="action-btn">+ Open Public Registration Form</a>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <div class="table-header">Recorded Student Database</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Full Name</th>
+                        <th>Age</th>
+                        <th>Sex</th>
+                        <th>Nationality</th>
+                        <th>Phone Number</th>
+                        <th>Registration Timestamp</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if students %}
+                        {% for student in students %}
+                            <tr>
+                                <td>#{{ student[0] }}</td>
+                                <td><strong>{{ student[1] }}</strong></td>
+                                <td>{{ student[2] }}</td>
+                                <td>{{ student[3] }}</td>
+                                <td>{{ student[4] }}</td>
+                                <td>{{ student[5] }}</td>
+                                <td>{{ student[6] }}</td>
+                            </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="7" class="empty-row">No student records registered in the database yet.</td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
