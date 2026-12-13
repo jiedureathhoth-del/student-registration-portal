@@ -1,87 +1,322 @@
+  import React, { useState, useEffect, useRef } from 'react';
+import { 
+  StyleSheet, Text, View, Image, TouchableOpacity, 
+  ScrollView, Dimensions, Modal, FlatList, TextInput 
+} from 'react-native';
+import { Ionicons, MaterialIcons, Feather, FontAwesome } from '@expo/vector-icons';
+import { Audio } from 'expo-av';
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Official Administration Dashboard</title>
-    <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f1f5f9; margin: 0; padding: 0; }
-        header { background-color: #1e293b; color: white; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #3b82f6; }
-        header h1 { margin: 0; font-size: 20px; }
-        .logout-btn { background-color: #ef4444; color: white; padding: 8px 16px; border-radius: 4px; text-decoration: none; font-size: 14px; font-weight: bold; }
-        .logout-btn:hover { background-color: #dc2626; }
-        
-        .main-container { padding: 40px; max-width: 1200px; margin: 0 auto; }
-        
-        .stats-card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center; }
-        .stats-card h3 { margin: 0; color: #64748b; font-size: 14px; text-transform: uppercase; }
-        .stats-card .number { font-size: 28px; font-weight: bold; color: #1e293b; margin-top: 5px; }
-        .actions { display: flex; gap: 10px; }
-        .action-btn { background-color: #3b82f6; color: white; padding: 10px 16px; border-radius: 4px; text-decoration: none; font-size: 14px; font-weight: 600; }
-        .action-btn:hover { background-color: #2563eb; }
+const { width, height } = Dimensions.get('window');
 
-        .table-container { background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); overflow: hidden; }
-        .table-header { padding: 20px; font-size: 18px; font-weight: bold; color: #1e293b; border-bottom: 1px solid #e2e8f0; }
-        
-        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
-        th { background-color: #f8fafc; color: #475569; padding: 14px 20px; border-bottom: 2px solid #e2e8f0; font-weight: 600; }
-        td { padding: 14px 20px; border-bottom: 1px solid #f1f5f9; color: #334155; }
-        tr:hover { background-color: #f8fafc; }
-        .empty-row { text-align: center; color: #94a3b8; padding: 30px; }
-    </style>
-</head>
-<body>
-    <header>
-        <h1>Official Institutional Dashboard</h1>
-        <a href="/logout" class="logout-btn">Sign Out</a>
-    </header>
+// Mock Data for NAATH MUSIC
+const INITIAL_QUEUE = [
+  { id: '1', title: 'Ruhani Safar', artist: 'Naath Master', duration: '4:20', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3', artwork: 'https://picsum.photos/300/300?random=1', folder: 'Spiritual', lyrics: "Line 1: Ruhani Safar begins...\nLine 2: Peace in every beat...\nLine 3: Soulful frequencies." },
+  { id: '2', title: 'Noor-e-Dil', artist: 'Voice of Peace', duration: '3:45', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3', artwork: 'https://picsum.photos/300/300?random=2', folder: 'Nasheeds', lyrics: "Line 1: Noor shines bright...\nLine 2: Calmness takes over." },
+  { id: '3', title: 'Zikr-e-Qalbi', artist: 'Harmony Echo', duration: '5:10', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3', artwork: 'https://picsum.photos/300/300?random=3', folder: 'Spiritual', lyrics: "Line 1: Heartbeats in rhythm...\nLine 2: Peace flows endlessly." },
+];
 
-    <div class="main-container">
-        <div class="stats-card">
-            <div>
-                <h3>Total Enrolled Students</h3>
-                <div class="number">{{ total_students }}</div>
-            </div>
-            <div class="actions">
-                <a href="/register" target="_blank" class="action-btn">+ Open Public Registration Form</a>
-            </div>
-        </div>
+export default function App() {
+  // Playback States
+  const [queue, setQueue] = useState(INITIAL_QUEUE);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [sound, setSound] = useState(null);
+  const [playbackSpeed, setPlaybackSpeed] = useState(1.0);
+  const [isShuffle, setIsShuffle] = useState(false);
 
-        <div class="table-container">
-            <div class="table-header">Recorded Student Database</div>
-            <table>
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Full Name</th>
-                        <th>Age</th>
-                        <th>Sex</th>
-                        <th>Nationality</th>
-                        <th>Phone Number</th>
-                        <th>Registration Timestamp</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% if students %}
-                        {% for student in students %}
-                            <tr>
-                                <td>#{{ student[0] }}</td>
-                                <td><strong>{{ student[1] }}</strong></td>
-                                <td>{{ student[2] }}</td>
-                                <td>{{ student[3] }}</td>
-                                <td>{{ student[4] }}</td>
-                                <td>{{ student[5] }}</td>
-                                <td>{{ student[6] }}</td>
-                            </tr>
-                        {% endfor %}
-                    {% else %}
-                        <tr>
-                            <td colspan="7" class="empty-row">No student records registered in the database yet.</td>
-                        </tr>
-                    {% endif %}
-                </tbody>
-            </table>
-        </div>
-    </div>
-</body>
-</html>
+  // App Feature States
+  const [currentTab, setCurrentTab] = useState('player'); // player, library, folders, playlists
+  const [favorites, setFavorites] = useState([]);
+  const [recentlyPlayed, setRecentlyPlayed] = useState([]);
+  const [audioQuality, setAudioQuality] = useState('Lossless'); // Lossless, High, Normal
+  const [sleepTimer, setSleepTimer] = useState(null);
+  
+  // Modals
+  const [showLyrics, setShowLyrics] = useState(false);
+  const [showQueue, setShowQueue] = useState(false);
+  const [showEqualizer, setShowEqualizer] = useState(false);
+  const [eqPreset, setEqPreset] = useState('Vocal Boost');
+
+  const currentSong = queue[currentIndex] || queue[0];
+
+  // --- AUDIO LOGIC ---
+  useEffect(() => {
+    loadAndPlayAudio(currentSong.url);
+    return () => {
+      if (sound) sound.unloadAsync();
+    };
+  }, [currentIndex]);
+
+  const loadAndPlayAudio = async (url) => {
+    try {
+      if (sound) await sound.unloadAsync();
+      const { sound: newSound } = await Audio.Sound.Async({ uri: url }, { shouldPlay: isPlaying, rate: playbackSpeed });
+      setSound(newSound);
+      
+      // Add to Recently Played
+      setRecentlyPlayed(prev => [currentSong, ...prev.filter(s => s.id !== currentSong.id)].slice(0, 10));
+    } catch (error) {
+      console.log("Audio loading simulated/failed due to network sandbox", error);
+    }
+  };
+
+  const togglePlayPause = async () => {
+    if (!sound) return;
+    if (isPlaying) {
+      await sound.pauseAsync();
+      setIsPlaying(false);
+    } else {
+      await sound.playAsync();
+      setIsPlaying(true);
+    }
+  };
+
+  const handleNext = () => {
+    if (isShuffle) {
+      setCurrentIndex(Math.floor(Math.random() * queue.length));
+    } else {
+      setCurrentIndex((prev) => (prev + 1) % queue.length);
+    }
+    setIsPlaying(true);
+  };
+
+  const handlePrevious = () => {
+    setCurrentIndex((prev) => (prev - 1 + queue.length) % queue.length);
+    setIsPlaying(true);
+  };
+
+  const changeSpeed = async (speed) => {
+    setPlaybackSpeed(speed);
+    if (sound) await sound.setRateAsync(speed, true);
+  };
+
+  const toggleFavorite = (song) => {
+    setFavorites(prev => 
+      prev.some(s => s.id === song.id) ? prev.filter(s => s.id !== song.id) : [...prev, song]
+    );
+  };
+
+  return (
+    <View style={styles.container}>
+      {/* HEADER */}
+      <View style={styles.header}>
+        <Text style={styles.headerTitle}>NAATH MUSIC</Text>
+        <View style={styles.headerIcons}>
+          <TouchableOpacity onPress={() => setShowEqualizer(true)}><Ionicons name="options-outline" size={24} color="#fff" /></TouchableOpacity>
+          <TouchableOpacity onPress={() => setShowQueue(true)} style={{marginLeft: 15}}><MaterialIcons name="queue-music" size={24} color="#fff" /></TouchableOpacity>
+        </View>
+      </View>
+
+      {/* MAIN CONTENT AREA */}
+      <View style={styles.content}>
+        {currentTab === 'player' && (
+          <ScrollView contentContainerStyle={styles.playerContainer}>
+            {/* Album Cover */}
+            <View style={styles.artworkContainer}>
+              <Image source={{ uri: currentSong.artwork }} style={styles.artwork} />
+              <TouchableOpacity style={styles.favBtn} onPress={() => toggleFavorite(currentSong)}>
+                <FontAwesome 
+                  name={favorites.some(s => s.id === currentSong.id) ? "heart" : "heart-o"} 
+                  size={24} 
+                  color="#1DB954" 
+                />
+              </TouchableOpacity>
+            </View>
+
+            {/* Song Title & Artist */}
+            <Text style={styles.songTitle}>{currentSong.title}</Text>
+            <Text style={styles.artistName}>{currentSong.artist}</Text>
+
+            {/* Progress Bar simulation */}
+            <View style={styles.progressWrapper}>
+              <View style={styles.progressBar} />
+              <View style={styles.timeRow}>
+                <Text style={styles.timeText}>1:12</Text>
+                <Text style={styles.timeText}>{currentSong.duration}</Text>
+              </View>
+            </View>
+
+            {/* Playback Controls */}
+            <View style={styles.controlsRow}>
+              <TouchableOpacity onPress={() => setIsShuffle(!isShuffle)}>
+                <Ionicons name="shuffle" size={24} color={isShuffle ? "#1DB954" : "#888"} />
+              </TouchableOpacity>
+              <TouchableOpacity onPress={handlePrevious}><Ionicons name="play-skip-back" size={28} color="#fff" /></TouchableOpacity>
+              <TouchableOpacity style={styles.playPauseBtn} onPress={togglePlayPause}>
+                <Ionicons name={isPlaying ? "pause" : "play"} size={32} color="#000" />
+              </TouchableOpacity>
+              <TouchableOpacity onPress={handleNext}><Ionicons name="play-skip-forward" size={28} color="#fff" /></TouchableOpacity>
+              <TouchableOpacity onPress={() => changeSpeed(playbackSpeed === 1.0 ? 1.5 : 1.0)}>
+                <Text style={styles.speedBadge}>{playbackSpeed}x</Text>
+              </TouchableOpacity>
+            </View>
+
+            {/* Extra Tools Row */}
+            <View style={styles.toolsRow}>
+              <TouchableOpacity style={styles.toolButton} onPress={() => setShowLyrics(true)}>
+                <Feather name="mic" size={18} color="#fff" />
+                <Text style={styles.toolText}>Lyrics</Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={styles.toolButton} onPress={() => setAudioQuality(audioQuality === 'Lossless' ? 'Normal' : 'Lossless')}>
+                <MaterialIcons name="high-quality" size={18} color="#1DB954" />
+                <Text style={styles.toolText}>{audioQuality}</Text>
+              </TouchableOpacity>
+            </View>
+          </ScrollView>
+        )}
+
+        {currentTab === 'library' && (
+          <View style={styles.libraryContainer}>
+            <Text style={styles.sectionTitle}>Recently Played</Text>
+            <FlatList
+              data={recentlyPlayed}
+              keyExtractor={(item) => item.id}
+              renderItem={({item}) => (
+                <TouchableOpacity style={styles.listItem} onPress={() => { setCurrentIndex(queue.findIndex(s => s.id === item.id)); setCurrentTab('player'); }}>
+                  <Image source={{ uri: item.artwork }} style={styles.listThumb} />
+                  <View><Text style={styles.listTitle}>{item.title}</Text><Text style={styles.listSub}>{item.artist}</Text></View>
+                </TouchableOpacity>
+              )}
+            />
+          </View>
+        )}
+
+        {currentTab === 'folders' && (
+          <View style={styles.libraryContainer}>
+            <Text style={styles.sectionTitle}>Music Folders</Text>
+            {['Spiritual', 'Nasheeds', 'Downloads'].map((folder, index) => (
+              <TouchableOpacity key={index} style={styles.folderCard}>
+                <Ionicons name="folder" size={28} color="#1DB954" />
+                <Text style={styles.folderText}>{folder}</Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+        )}
+      </View>
+
+      {/* BOTTOM NAVIGATION */}
+      <View style={styles.navBar}>
+        <TouchableOpacity onPress={() => setCurrentTab('player')} style={styles.navItem}>
+          <Ionicons name="musical-notes" size={22} color={currentTab === 'player' ? '#1DB954' : '#888'} />
+          <Text style={[styles.navText, currentTab === 'player' && styles.activeNav]}>Player</Text>
+        </TouchableOpacity>
+        <TouchableOpacity onPress={() => setCurrentTab('library')} style={styles.navItem}>
+          <Ionicons name="library" size={22} color={currentTab === 'library' ? '#1DB954' : '#888'} />
+          <Text style={[styles.navText, currentTab === 'library' && styles.activeNav]}>Library</Text>
+        </TouchableOpacity>
+        <TouchableOpacity onPress={() => setCurrentTab('folders')} style={styles.navItem}>
+          <Ionicons name="folder-open" size={22} color={currentTab === 'folders' ? '#1DB954' : '#888'} />
+          <Text style={[styles.navText, currentTab === 'folders' && styles.activeNav]}>Folders</Text>
+        </TouchableOpacity>
+      </View>
+
+      {/* --- MODALS --- */}
+      {/* LYRICS MODAL */}
+      <Modal visible={showLyrics} animationType="slide" transparent={true}>
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalContent}>
+            <Text style={styles.modalTitle}>Synchronized Lyrics</Text>
+            <ScrollView style={{marginVertical: 15}}>
+              <Text style={styles.lyricsText}>{currentSong.lyrics}</Text>
+            </ScrollView>
+            <TouchableOpacity onPress={() => setShowLyrics(false)} style={styles.closeBtn}><Text style={styles.closeTxt}>Close</Text></TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
+
+      {/* EQUALIZER MODAL */}
+      <Modal visible={showEqualizer} animationType="fade" transparent={true}>
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalContent}>
+            <Text style={styles.modalTitle}>Equalizer & Audio Preset</Text>
+            <View style={styles.presetRow}>
+              {['Vocal Boost', 'Bass Deep', 'Flat'].map((preset) => (
+                <TouchableOpacity key={preset} onPress={() => setEqPreset(preset)} style={[styles.presetBtn, eqPreset === preset && styles.activePreset]}>
+                  <Text style={{color: '#fff'}}>{preset}</Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+            <TouchableOpacity onPress={() => setShowEqualizer(false)} style={styles.closeBtn}><Text style={styles.closeTxt}>Apply & Close</Text></TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
+
+      {/* QUEUE MODAL */}
+      <Modal visible={showQueue} animationType="slide" transparent={true}>
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalContent}>
+            <Text style={styles.modalTitle}>Playing Queue</Text>
+            <FlatList
+              data={queue}
+              keyExtractor={(item) => item.id}
+              renderItem={({item, index}) => (
+                <TouchableOpacity onPress={() => { setCurrentIndex(index); setShowQueue(false); }} style={styles.queueItem}>
+                  <Text style={{color: index === currentIndex ? '#1DB954' : '#fff'}}>{index + 1}. {item.title}</Text>
+                </TouchableOpacity>
+              )}
+            />
+            <TouchableOpacity onPress={() => setShowQueue(false)} style={styles.closeBtn}><Text style={styles.closeTxt}>Close</Text></TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
+
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: '#121212', paddingTop: 40 },
+  header: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 20, paddingBottom: 10, alignItems: 'center' },
+  headerTitle: { color: '#fff', fontSize: 18, fontWeight: 'bold', letterSpacing: 1 },
+  headerIcons: { flexDirection: 'row' },
+  content: { flex: 1 },
+  
+  // Player Styles
+  playerContainer: { alignItems: 'center', paddingHorizontal: 20, paddingBottom: 30 },
+  artworkContainer: { width: width * 0.75, height: width * 0.75, borderRadius: 15, overflow: 'hidden', marginVertical: 20, backgroundColor: '#222' },
+  artwork: { width: '100%', height: '100%' },
+  favBtn: { position: 'absolute', bottom: 15, right: 15, backgroundColor: 'rgba(0,0,0,0.5)', padding: 8, borderRadius: 20 },
+  songTitle: { color: '#fff', fontSize: 22, fontWeight: 'bold', textAlign: 'center' },
+  artistName: { color: '#888', fontSize: 16, marginTop: 5, marginBottom: 20, textAlign: 'center' },
+  
+  progressWrapper: { width: '100%', marginVertical: 10 },
+  progressBar: { width: '100%', height: 4, backgroundColor: '#444', borderRadius: 2 },
+  timeRow: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 5 },
+  timeText: { color: '#888', fontSize: 12 },
+
+  controlsRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', width: '100%', marginVertical: 20, paddingHorizontal: 10 },
+  playPauseBtn: { backgroundColor: '#1DB954', width: 60, height: 60, borderRadius: 30, justifyContent: 'center', alignItems: 'center' },
+  speedBadge: { color: '#1DB954', fontWeight: 'bold', fontSize: 16, borderWidth: 1, borderColor: '#1DB954', paddingHorizontal: 6, paddingVertical: 2, borderRadius: 6 },
+
+  toolsRow: { flexDirection: 'row', justifyContent: 'space-around', width: '100%', marginTop: 15 },
+  toolButton: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#222', paddingVertical: 10, paddingHorizontal: 20, borderRadius: 20 },
+  toolText: { color: '#fff', marginLeft: 8, fontSize: 14 },
+
+  // Navigation Bar
+  navBar: { flexDirection: 'row', height: 60, backgroundColor: '#181818', borderTopWidth: 1, borderTopColor: '#282828', justifyContent: 'space-around', alignItems: 'center' },
+  navItem: { alignItems: 'center' },
+  navText: { color: '#888', fontSize: 10, marginTop: 2 },
+  activeNav: { color: '#1DB954' },
+
+  // Library/Folders
+  libraryContainer: { flex: 1, padding: 20 },
+  sectionTitle: { color: '#fff', fontSize: 18, fontWeight: 'bold', marginBottom: 15 },
+  listItem: { flexDirection: 'row', alignItems: 'center', marginBottom: 15, backgroundColor: '#1e1e1e', padding: 10, borderRadius: 10 },
+  listThumb: { width: 45, height: 45, borderRadius: 6, marginRight: 15 },
+  listTitle: { color: '#fff', fontSize: 15, fontWeight: '500' },
+  listSub: { color: '#888', fontSize: 13, marginTop: 2 },
+  folderCard: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#1e1e1e', padding: 15, borderRadius: 10, marginBottom: 12 },
+  folderText: { color: '#fff', fontSize: 16, marginLeft: 15 },
+
+  // Modals
+  modalOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.8)', justifyContent: 'center', alignItems: 'center' },
+  modalContent: { width: width * 0.85, backgroundColor: '#222', borderRadius: 15, padding: 20, maxHeight: height * 0.6 },
+  modalTitle: { color: '#fff', fontSize: 18, fontWeight: 'bold', textAlign: 'center', marginBottom: 10 },
+  lyricsText: { color: '#ccc', fontSize: 16, textAlign: 'center', lineHeight: 28 },
+  presetRow: { flexDirection: 'row', justifyContent: 'space-around', marginVertical: 20 },
+  presetBtn: { padding: 10, backgroundColor: '#333', borderRadius: 8 },
+  activePreset: { backgroundColor: '#1DB954' },
+  queueItem: { paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: '#333' },
+  closeBtn: { backgroundColor: '#1DB954', padding: 12, borderRadius: 10, alignItems: 'center', marginTop: 15 },
+  closeTxt: { color: '#000', fontWeight: 'bold' }
+});
