@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pugnido 2 Secondary School</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #f1f5f9;
+  color: #172033;
+}
+
+header {
+  background: #101c32;
+  color: white;
+  text-align: center;
+  padding: 25px 12px;
+}
+
+header h1 {
+  margin: 8px 0;
+  font-size: 23px;
+}
+
+header p {
+  color: #e9bd52;
+  margin: 5px;
+}
+
+nav {
+  background: #c69b36;
+  padding: 12px;
+  text-align: center;
+}
+
+nav button {
+  background: #101c32;
+  color: white;
+  border: 0;
+  padding: 10px 16px;
+  margin: 4px;
+  border-radius: 5px;
+}
+
+.container {
+  max-width: 950px;
+  margin: 25px auto;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 10px #00000012;
+}
+
+h2 {
+  color: #15243b;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0 15px;
+  border: 1px solid #ccd3df;
+  border-radius: 5px;
+}
+
+button {
+  cursor: pointer;
+}
+
+.primary {
+  background: #bd9130;
+  color: white;
+  border: none;
+  padding: 13px;
+  border-radius: 5px;
+  width: 100%;
+  font-weight: bold;
+}
+
+.danger {
+  background: #c0392b;
+  color: white;
+  border: none;
+  padding: 8px;
+  border-radius: 4px;
+}
+
+.hidden {
+  display: none;
+}
+
+.status {
+  padding: 12px;
+  background: #e8f5e9;
+  margin-bottom: 15px;
+  border-radius: 5px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: left;
+}
+
+th {
+  background: #101c32;
+  color: white;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+footer {
+  background: #101c32;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 35px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>PUGNIDO 2 SECONDARY SCHOOL</h1>
+  <p>LEARN • EXCEL • ACHIEVE</p>
+  <p>Learn Today, Lead Tomorrow.</p>
+</header>
+
+<nav>
+  <button onclick="showPage('registration')">Student Registration</button>
+  <button onclick="showPage('admin')">Admin Login</button>
+</nav>
+
+<div class="container">
+
+<!-- REGISTRATION -->
+
+<section id="registration" class="card">
+<h2>Student Registration Form</h2>
+
+<div id="registrationStatus" class="status">
+Checking registration status...
+</div>
+
+<form id="studentForm">
+
+<label>Full Name</label>
+<input id="fullName" required placeholder="Enter your full name">
+
+<label>Admission Number</label>
+<input id="admissionNumber" required placeholder="Enter admission number">
+
+<label>Phone Number</label>
+<input id="phone" required type="tel" placeholder="Enter phone number">
+
+<label>Select Grade</label>
+<select id="grade" required>
+<option value="">Choose Grade</option>
+<option value="Grade 9">Grade 9</option>
+<option value="Grade 10">Grade 10</option>
+<option value="Grade 11">Grade 11</option>
+<option value="Grade 12">Grade 12</option>
+</select>
+
+<div id="streamBox" class="hidden">
+<label>Select Stream</label>
+<select id="stream">
+<option value="">Choose Stream</option>
+<option value="Natural Science">Natural Science</option>
+<option value="Social Science">Social Science</option>
+</select>
+</div>
+
+<label>Student Photo</label>
+<input id="photo" type="file" accept="image/*" required>
+
+<button class="primary" id="submitBtn" type="submit">
+Submit Registration
+</button>
+
+</form>
+<p id="registrationMessage"></p>
+</section>
+
+<!-- ADMIN -->
+
+<section id="admin" class="card hidden">
+
+<div id="adminLogin">
+<h2>Administrator Login</h2>
+
+<form id="loginForm">
+<label>Email</label>
+<input id="adminEmail" type="email" required>
+
+<label>Password</label>
+<input id="adminPassword" type="password" required>
+
+<button class="primary" type="submit">Login</button>
+</form>
+
+<p id="loginMessage"></p>
+</div>
+
+<div id="dashboard" class="hidden">
+
+<h2>Official Administration Dashboard</h2>
+
+<p id="adminWelcome"></p>
+
+<div class="status">
+<strong>Total Registered Students:</strong>
+<span id="totalStudents">0</span>
+</div>
+
+<button class="primary" id="toggleRegistration">
+Close Registration
+</button>
+
+<br><br>
+
+<input id="searchStudent" placeholder="Search student by name or admission number">
+
+<button class="primary" id="exportCSV">
+Export Students to CSV
+</button>
+
+<h3>Registered Students</h3>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Admission No.</th>
+<th>Phone</th>
+<th>Grade</th>
+<th>Stream</th>
+<th>Photo</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="studentTable"></tbody>
+</table>
+</div>
+
+<br>
+<button class="danger" id="logoutBtn">Logout</button>
+
+</div>
+</section>
+
+</div>
+
+<footer>
+<p>PUGNIDO 2 SECONDARY SCHOOL</p>
+<p>Learn Today, Lead Tomorrow.</p>
+</footer>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  getDocs,
+  deleteDoc,
+  doc,
+  getDoc,
+  setDoc,
+  serverTimestamp,
+  query,
+  where
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+import {
+  getStorage,
+  ref,
+  uploadBytes,
+  getDownloadURL,
+  deleteObject
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+
+// YOUR FIREBASE CONFIGURATION
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_AUTH_DOMAIN",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_STORAGE_BUCKET",
+  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+
+// INITIALIZE FIREBASE
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const storage = getStorage(app);
+
+// ADMIN EMAIL
+const ADMIN_EMAIL = "jiedureathh@gmail.com";
+
+let students = [];
+let registrationOpen = true;
+
+// PAGE NAVIGATION
+
+window.showPage = function(page) {
+  document.getElementById("registration").classList.toggle(
+    "hidden", page !== "registration"
+  );
+
+  document.getElementById("admin").classList.toggle(
+    "hidden", page !== "admin"
+  );
+};
+
+// GRADE AND STREAM
+
+const grade = document.getElementById("grade");
+const streamBox = document.getElementById("streamBox");
+const stream = document.getElementById("stream");
+
+grade.addEventListener("change", () => {
+  const needsStream =
+    grade.value === "Grade 11" ||
+    grade.value === "Grade 12";
+
+  streamBox.classList.toggle("hidden", !needsStream);
+  stream.required = needsStream;
+
+  if (!needsStream) stream.value = "";
+});
+
+// REGISTRATION SETTINGS
+
+async function loadSettings() {
+  try {
+    const settingsRef = doc(db, "portal", "settings");
+    const settingsSnap = await getDoc(settingsRef);
+
+    registrationOpen = settingsSnap.exists()
+      ? settingsSnap.data().registrationOpen !== false
+      : true;
+
+    updateRegistrationStatus();
+  } catch (error) {
+    document.getElementById("registrationStatus").textContent =
+      "Unable to check registration settings.";
+  }
+}
+
+function updateRegistrationStatus() {
+  const status = document.getElementById("registrationStatus");
+  const form = document.getElementById("studentForm");
+
+  status.textContent = registrationOpen
+    ? "Registration is currently OPEN."
+    : "Registration is currently CLOSED.";
+
+  form.classList.toggle("hidden", !registrationOpen);
+}
+
+await loadSettings();
+
+// STUDENT REGISTRATION
+
+document.getElementById("studentForm")
+.addEventListener("submit", async (e) => {
+
+  e.preventDefault();
+
+  if (!registrationOpen) {
+    alert("Registration is closed.");
+    return;
+  }
+
+  const button = document.getElementById("submitBtn");
+  const message = document.getElementById("registrationMessage");
+
+  button.disabled = true;
+  button.textContent = "Submitting...";
+
+  try {
+    const fullName =
+      document.getElementById("fullName").value.trim();
+
+    const admissionNumber =
+      document.getElementById("admissionNumber").value.trim();
+
+    const phone =
+      document.getElementById("phone").value.trim();
+
+    const selectedGrade = grade.value;
+
+    const selectedStream =
+      selectedGrade === "Grade 11" ||
+      selectedGrade === "Grade 12"
+        ? stream.value
+        : "";
+
+    const photoFile =
+      document.getElementById("photo").files[0];
+
+    if (!photoFile || !photoFile.type.startsWith("image/")) {
+      throw new Error("Please select a valid student photo.");
+    }
+
+    if (photoFile.size > 5 * 1024 * 1024) {
+      throw new Error("Photo must be smaller than 5 MB.");
+    }
+
+    if (
+      selectedGrade === "Grade 11" ||
+      selectedGrade === "Grade 12"
+    ) {
+      if (!selectedStream) {
+        throw new Error("Please select your stream.");
+      }
+    }
+
+    const duplicateQuery = query(
+      collection(db, "students"),
+      where("admissionNumber", "==", admissionNumber)
+    );
+
+    const duplicateSnap = await getDocs(duplicateQuery);
+
+    if (!duplicateSnap.empty) {
+      throw new Error("This admission number is already registered.");
+    }
+
+    const photoRef = ref(
+      storage,
+      "student-photos/" + Date.now() + "_" +
+      photoFile.name.replace(/[^a-zA-Z0-9._-]/g, "_")
+    );
+
+    await uploadBytes(photoRef, photoFile);
+
+    const photoURL = await getDownloadURL(photoRef);
+
+    await addDoc(collection(db, "students"), {
+      fullName,
+      admissionNumber,
+      phone,
+      grade: selectedGrade,
+      stream: selectedStream,
+      photoURL,
+      photoPath: photoRef.fullPath,
+      verified: false,
+      createdAt: serverTimestamp()
+    });
+
+    message.textContent =
+      "Registration submitted successfully!";
+
+    message.style.color = "green";
+
+    e.target.reset();
+    streamBox.classList.add("hidden");
+
+  } catch (error) {
+    message.textContent = error.message;
+    message.style.color = "red";
+  }
+
+  button.disabled = false;
+  button.textContent = "Submit Registration";
+
+});
+
+// ADMIN LOGIN
+
+document.getElementById("loginForm")
+.addEventListener("submit", async (e) => {
+
+  e.preventDefault();
+
+  const email = document.getElementById("adminEmail").value;
+  const password = document.getElementById("adminPassword").value;
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+  } catch (error) {
+    document.getElementById("loginMessage").textContent =
+      "Login failed: " + error.message;
+  }
+
+});
+
+// AUTHENTICATION CHECK
+
+onAuthStateChanged(auth, async (user) => {
+
+  const login = document.getElementById("adminLogin");
+  const dashboard = document.getElementById("dashboard");
+
+  if (user && user.email === ADMIN_EMAIL) {
+
+    login.classList.add("hidden");
+    dashboard.classList.remove("hidden");
+
+    document.getElementById("adminWelcome").textContent =
+      "Welcome, Administrator.";
+
+    await loadStudents();
+
+  } else {
+
+    if (user) await signOut(auth);
+
+    login.classList.remove("hidden");
+    dashboard.classList.add("hidden");
+
+  }
+
+});
+
+// LOAD STUDENTS
+
+async function loadStudents() {
+
+  try {
+    const snapshot = await getDocs(collection(db, "students"));
+
+    students = snapshot.docs.map(item => ({
+      id: item.id,
+      ...item.data()
+    }));
+
+    renderStudents();
+
+  } catch (error) {
+    alert("Unable to load students: " + error.message);
+  }
+
+}
+
+// DISPLAY STUDENTS
+
+function renderStudents() {
+
+  const table = document.getElementById("studentTable");
+
+  const search = document.getElementById("searchStudent")
+    .value.toLowerCase();
+
+  const filtered = students.filter(student =>
+    (student.fullName || "").toLowerCase().includes(search) ||
+    (student.admissionNumber || "").toLowerCase().includes(search)
+  );
+
+  document.getElementById("totalStudents").textContent =
+    students.length;
+
+  table.innerHTML = "";
+
+  filtered.forEach(student => {
+
+    const row = document.createElement("tr");
+
+    const values = [
+      student.fullName,
+      student.admissionNumber,
+      student.phone,
+      student.grade,
+      student.stream || "N/A"
+    ];
+
+    values.forEach(value => {
+      const cell = document.createElement("td");
+      cell.textContent = value || "";
+      row.appendChild(cell);
+    });
+
+    const photoCell = document.createElement("td");
+
+    if (student.photoURL) {
+      const link = document.createElement("a");
+      link.href = student.photoURL;
+      link.target = "_blank";
+      link.textContent = "View Photo";
+      photoCell.appendChild(link);
+    }
+
+    row.appendChild(photoCell);
+
+    const actionCell = document.createElement("td");
+    const deleteButton = document.createElement("button");
+
+    deleteButton.textContent = "Delete";
+    deleteButton.className = "danger";
+
+    deleteButton.onclick = () => deleteStudent(student);
+
+    actionCell.appendChild(deleteButton);
+    row.appendChild(actionCell);
+
+    table.appendChild(row);
+
+  });
+
+}
+
+document.getElementById("searchStudent")
+.addEventListener("input", renderStudents);
+
+// DELETE STUDENT
+
+async function deleteStudent(student) {
+
+  if (!confirm("Are you sure you want to delete this student?")) {
+    return;
+  }
+
+  try {
+
+    await deleteDoc(doc(db, "students", student.id));
+
+    if (student.photoPath) {
+      try {
+        await deleteObject(ref(storage, student.photoPath));
+      } catch (error) {
+        console.warn("Photo deletion failed:", error);
+      }
+    }
+
+    await loadStudents();
+
+    alert("Student deleted successfully.");
+
+  } catch (error) {
+    alert("Delete failed: " + error.message);
+  }
+
+}
+
+// OPEN AND CLOSE REGISTRATION
+
+document.getElementById("toggleRegistration")
+.addEventListener("click", async () => {
+
+  try {
+
+    registrationOpen = !registrationOpen;
+
+    await setDoc(
+      doc(db, "portal", "settings"),
+      { registrationOpen },
+      { merge: true }
+    );
+
+    updateRegistrationStatus();
+
+    document.getElementById("toggleRegistration").textContent =
+      registrationOpen ? "Close Registration" : "Open Registration";
+
+    alert("Registration settings updated.");
+
+  } catch (error) {
+    registrationOpen = !registrationOpen;
+    alert("Unable to update settings: " + error.message);
+  }
+
+});
+
+// CSV EXPORT
+
+document.getElementById("exportCSV")
+.addEventListener("click", () => {
+
+  const headers = [
+    "Full Name",
+    "Admission Number",
+    "Phone",
+    "Grade",
+    "Stream"
+  ];
+
+  const rows = students.map(s => [
+    s.fullName,
+    s.admissionNumber,
+    s.phone,
+    s.grade,
+    s.stream || ""
+  ]);
+
+  const csv = [headers, ...rows].map(row =>
+    row.map(value =>
+      '"' + String(value || "").replace(/"/g, '""') + '"'
+    ).join(",")
+  ).join("\n");
+
+  const blob = new Blob(["\uFEFF" + csv], {
+    type: "text/csv;charset=utf-8;"
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "Pugnido2_Students.csv";
+  link.click();
+
+  URL.revokeObjectURL(url);
+
+});
+
+// LOGOUT
+
+document.getElementById("logoutBtn")
+.addEventListener("click", async () => {
+  await signOut(auth);
+  alert("Logged out successfully.");
+});
+
+</script>
+
+</body>
+</html>
