@@ -264,6 +264,37 @@ Submit Registration
 
 <p id="adminWelcome"></p>
 
+<!-- PUBLISH SCHOOL INFORMATION -->
+
+<div class="card">
+
+<h2>Publish School Information</h2>
+
+<label>Information Category</label>
+
+<select id="infoCategory">
+  <option value="School Announcements">School Announcements</option>
+  <option value="Academic Calendar">Academic Calendar</option>
+  <option value="Examination Timetable">Examination Timetable</option>
+  <option value="Important School Notices">Important School Notices</option>
+</select>
+
+<label>Title</label>
+<input id="infoTitle" placeholder="Enter information title">
+
+<label>Details</label>
+<textarea id="infoDetails" rows="5"
+placeholder="Write school information here..."
+style="width:100%; padding:12px; margin:8px 0 15px;"></textarea>
+
+<button class="primary" id="publishInfo">
+Publish Information
+</button>
+
+<p id="publishMessage"></p>
+
+</div>
+
 <div class="status">
 <strong>Total Registered Students:</strong>
 <span id="totalStudents">0</span>
