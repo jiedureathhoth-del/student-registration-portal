@@ -374,7 +374,9 @@ let registrationOpen = true;
 
 // PAGE NAVIGATION
 
+
 window.showPage = function(page) {
+
   document.getElementById("registration").classList.toggle(
     "hidden", page !== "registration"
   );
@@ -382,7 +384,13 @@ window.showPage = function(page) {
   document.getElementById("admin").classList.toggle(
     "hidden", page !== "admin"
   );
+
+  document.getElementById("information").classList.toggle(
+    "hidden", page !== "information"
+  );
+
 };
+
 
 // GRADE AND STREAM
 
