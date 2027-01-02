@@ -1,9 +1,14 @@
-const CACHE_NAME = "pugnido-school-v1";
+const CACHE_NAME = "newland-school-v2";
 
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(cache =>
-      cache.addAll(["./", "./index.html"])
+      cache.addAll([
+        "./",
+        "./index.html",
+        "./manifest.json",
+        "./file_000000002c9c92119813cdf5bb5accbc.png"
+      ])
     )
   );
   self.skipWaiting();
