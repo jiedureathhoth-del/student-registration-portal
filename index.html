@@ -936,6 +936,14 @@ document.getElementById("logoutBtn")
 });
 
 </script>
-
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("Newland app is ready"))
+      .catch(error => console.error("App setup failed:", error));
+  });
+}
+</script>
 </body>
 </html>
