@@ -424,9 +424,13 @@ window.showPage = function(page) {
     "hidden", page !== "admin"
   );
 
-  document.getElementById("information").classList.toggle(
+    document.getElementById("information").classList.toggle(
     "hidden", page !== "information"
   );
+
+  if (page === "information") {
+    loadSchoolInformation();
+  }
 
 };
 
