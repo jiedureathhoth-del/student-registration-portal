@@ -653,6 +653,45 @@ async function loadStudents() {
 
 }
 
+// PUBLISH SCHOOL INFORMATION
+
+document.getElementById("publishInfo")
+.addEventListener("click", async () => {
+
+  const category = document.getElementById("infoCategory").value;
+  const title = document.getElementById("infoTitle").value.trim();
+  const details = document.getElementById("infoDetails").value.trim();
+  const message = document.getElementById("publishMessage");
+
+  if (!title || !details) {
+    message.textContent = "Please enter the title and details.";
+    return;
+  }
+
+  try {
+
+    await addDoc(collection(db, "schoolInformation"), {
+      category,
+      title,
+      details,
+      createdAt: serverTimestamp()
+    });
+
+    message.textContent = "Information published successfully!";
+    message.style.color = "green";
+
+    document.getElementById("infoTitle").value = "";
+    document.getElementById("infoDetails").value = "";
+
+    loadSchoolInformation();
+
+  } catch (error) {
+    message.textContent = "Publishing failed: " + error.message;
+    message.style.color = "red";
+  }
+
+});
+
 // DISPLAY STUDENTS
 
 function renderStudents() {
