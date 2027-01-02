@@ -692,6 +692,61 @@ document.getElementById("publishInfo")
 
 });
 
+// LOAD SCHOOL INFORMATION
+
+async function loadSchoolInformation() {
+
+  try {
+
+    const snapshot = await getDocs(
+      collection(db, "schoolInformation")
+    );
+
+    const sections = {
+      "School Announcements": "announcementsList",
+      "Academic Calendar": "calendarList",
+      "Examination Timetable": "examinationList",
+      "Important School Notices": "noticesList"
+    };
+
+    Object.values(sections).forEach(id => {
+      document.getElementById(id).innerHTML = "";
+    });
+
+    snapshot.forEach(item => {
+
+      const info = item.data();
+      const sectionId = sections[info.category];
+
+      if (!sectionId) return;
+
+      const container = document.getElementById(sectionId);
+
+      const heading = document.createElement("h4");
+      heading.textContent = info.title;
+
+      const details = document.createElement("p");
+      details.textContent = info.details;
+
+      container.appendChild(heading);
+      container.appendChild(details);
+
+    });
+
+    Object.entries(sections).forEach(([category, id]) => {
+      const container = document.getElementById(id);
+
+      if (!container.children.length) {
+        container.textContent = "No information available yet.";
+      }
+    });
+
+  } catch (error) {
+    console.error("Information loading failed:", error);
+  }
+
+}
+
 // DISPLAY STUDENTS
 
 function renderStudents() {
